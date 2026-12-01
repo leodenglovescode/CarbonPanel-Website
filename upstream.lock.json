@@ -16,10 +16,11 @@
     "verifiedAt": "2026-12-01"
   },
   "dashboard": {
-    "url": "https://github.com/user-attachments/assets/b37ce570-fb52-4935-8827-30ce5b3d1d16",
-    "source": "README.md",
-    "note": "Genuine upstream README capture; capture version is unspecified. Not represented as a v1.8.0 capture. Quick links pictured are operator bookmarks, not claimed integrations.",
-    "sha256": "a3b91a102fb1f2699d39f5993107f0ceec595f67d762479308ab81cbbb98c0cf"
+    "source": "assets/demo/dashboard.png",
+    "kind": "released-web-ui-with-fictional-fixtures",
+    "commit": "f54d83f129d8a1166fa70310728e0d35db68ef17",
+    "note": "Owner-requested demo capture of the released web interface with fictional metrics, storage, and placeholder quick links. Original AI-generated sample space background; supported frosted surface settings. No live backend or third-party logos.",
+    "sha256": "6dfd07fb4e0861fe0a069f6e92012cc2ccfd4da2f1b003c69de60e637f5d1fb4"
   },
   "documents": [
     "README.md",

@@ -167,25 +167,25 @@ const capabilities = [
             <span>THE WEB PANEL</span><span>YOUR HOST, AT A GLANCE</span>
           </div>
           <a
-            href="/images/dashboard-2560.webp"
-            aria-label="View full-size CarbonPanel dashboard screenshot"
+            href="/images/dashboard-demo-2560.webp"
+            aria-label="View full-size CarbonPanel demo dashboard"
             ><img
               class="dashboard-image"
-              src="/images/dashboard-1280.webp"
+              src="/images/dashboard-demo-1280.webp"
               srcset="
-                /images/dashboard-1280.webp 1280w,
-                /images/dashboard-2560.webp 2560w
+                /images/dashboard-demo-1280.webp 1280w,
+                /images/dashboard-demo-2560.webp 2560w
               "
               sizes="(max-width: 1280px) 92vw, 1200px"
               width="2560"
-              height="1268"
-              alt="CarbonPanel web dashboard showing CPU, memory, GPU, disks, network traffic, and temperatures"
+              height="1440"
+              alt="CarbonPanel released web interface with fictional metrics, placeholder quick links, and frosted panels over a space background"
               fetchpriority="high"
           /></a>
           <figcaption>
             <span
-              >Actual dashboard from the project README. Appearance varies with
-              your layout and theme.</span
+              >Released web interface with simulated data, placeholder links,
+              and a sample space background.</span
             ><span>WEB INTERFACE</span>
           </figcaption>
         </figure>
@@ -782,14 +782,17 @@ const capabilities = [
           </p>
           <h2 id="images">Image provenance</h2>
           <p>
-            The web dashboard is the genuine attachment linked from the pinned
-            README. Its capture version is not specified. Quick links visible in
-            the image are operator bookmarks, not promised integrations. Android
-            captures come from the release’s screenshot assets and use fictional
-            demo data. These assets can predate individual release changes: the
-            server picker capture still includes a footer removed in v1.8.0.
-            Images are resized and encoded for the web without changing
-            interface content.
+            The web dashboard is a demo capture of the released interface at
+            {{ release.tag }}, rendered against isolated fictional fixtures.
+            Hostnames, metrics, storage, and all quick links are examples;
+            letter icons and reserved .invalid addresses replace third-party
+            projects. Frosted panels use the actual interface’s supported
+            transparency and background settings. The space wallpaper is an
+            original AI-generated sample; the interface is not generated. The
+            image includes a visible demo label. Android captures use fictional
+            demo data from the release repository and can predate individual
+            release changes, including the server picker footer removed in
+            v1.8.0.
           </p>
           <h2 id="sync">Repeatable documentation</h2>
           <p>

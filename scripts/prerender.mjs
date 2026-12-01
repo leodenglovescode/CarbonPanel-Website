@@ -81,10 +81,10 @@ for (const page of pages) {
     <meta property="og:title" content="${escape(page.title)}">
     <meta property="og:description" content="${escape(page.description)}">
     <meta property="og:url" content="${canonical}">
-    <meta property="og:image" content="https://carbonpanel.org/images/dashboard-1280.webp">
-    <meta property="og:image:alt" content="CarbonPanel web dashboard from the project README">
+    <meta property="og:image" content="https://carbonpanel.org/images/dashboard-demo-1280.webp">
+    <meta property="og:image:alt" content="CarbonPanel demo interface with fictional data, placeholder links, and frosted panels over a space background">
     <meta property="og:image:width" content="1280">
-    <meta property="og:image:height" content="634">
+    <meta property="og:image:height" content="720">
     <meta name="twitter:card" content="summary_large_image">
     ${page.path === "/404/" ? '<meta name="robots" content="noindex">' : ""}`;
   const html = template

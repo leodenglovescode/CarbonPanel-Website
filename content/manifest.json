@@ -33,7 +33,7 @@
     "fastlane/metadata/android/en-US/images/phoneScreenshots/6.png": "37c3a9229a285a738b394026a9e4d26929329a2525954a3ab682844759ab10ac"
   },
   "outputs": {
-    "content/upstream/README.md": "86e7b2d86cc6d5022de50bf00af611d5780c9ab5eb226c85fd97397aa4a8eb24",
+    "content/upstream/README.md": "ff6d0b312a33d8e8261c573d9d008038838197371545b401abc800f16ecddb53",
     "content/upstream/docs/faq.md": "6c6f613ae7f94c571ff75d9e18aa2bfe0c1e8efb77b7442d15cfc2c88c1ef14c",
     "content/upstream/docs/NAS.md": "e5428a33e087b6f3f4a1cfc54b5d4052184235bd203dc664afcc555deddc63cb",
     "content/upstream/docs/file-browser-ux.md": "b9e469794cbf85fb955927c690c03ee821a3ca091a432c4fcea9299fa7263cf4",
@@ -48,8 +48,10 @@
     "public/images/android-4.webp": "7e3aa23d39bcda8941756b083dacd15e10bfff81a82e9bfd15f9e47f0437732b",
     "public/images/android-5.webp": "38503f6b3d1840a43c91189242fbf170c1dc63a3def445fafc1652eb07530274",
     "public/images/android-6.webp": "5a92eb05a74ccb1c29671024d2104de23854257a9155db9d167af62e2b020eee",
-    "content/upstream/dashboard.png": "a3b91a102fb1f2699d39f5993107f0ceec595f67d762479308ab81cbbb98c0cf",
-    "public/images/dashboard-1280.webp": "75ed60595fcf911bf547adf44a5926f46f4ce12c98af5ea58b1e56cf91d8e519",
-    "public/images/dashboard-2560.webp": "659fd722c7956c51f339100d3c3e8d7e39cdc6d613ba26d0c85526e119d8fa94"
+    "assets/demo/dashboard.png": "6dfd07fb4e0861fe0a069f6e92012cc2ccfd4da2f1b003c69de60e637f5d1fb4",
+    "assets/demo/space-background.png": "9e978cb14b54435ad44083264360a82cef51657f115436e02de45e29507e1f68",
+    "assets/demo/capture.json": "b63ac5a4f7e2e6c31f342ca895223960f7941e77d26acbc7b5a3eeb4488ba370",
+    "public/images/dashboard-demo-1280.webp": "dcc2b23cc821d631a00249b0a89fe29f073eef3931a8b207a23f3649454de40f",
+    "public/images/dashboard-demo-2560.webp": "4b3139a8511f244d742f90a923bba255f3fba96bca152cf343939cf78b40be8f"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "release": "v1.8.0",
+  "commit": "f54d83f129d8a1166fa70310728e0d35db68ef17",
+  "kind": "released-web-ui-with-fictional-fixtures",
+  "viewport": {
+    "width": 1600,
+    "height": 900,
+    "deviceScaleFactor": 1.6
+  },
+  "output": "assets/demo/dashboard.png",
+  "sha256": "6dfd07fb4e0861fe0a069f6e92012cc2ccfd4da2f1b003c69de60e637f5d1fb4",
+  "frontendIndexSha256": "2dc218b4e529843ddaa7e8ce3e576e35e9b181904bfc53f643a06c0f051de01f",
+  "background": "space-background.png",
+  "notes": "Actual released interface, supported custom background and surface-transparency settings, fictional metrics and storage, reserved .invalid placeholder links and original letter icons. A DEMO annotation is added to the capture. No real backend, credentials, host data, or third-party logos used."
+}

@@ -2,6 +2,10 @@
 
 The public, static website for **carbonpanel.org**, built with Vue 3, TypeScript, and Vite. This is a separate repository from the CarbonPanel application. The application checkout is a read-only reference.
 
+![CarbonPanel demo dashboard with fictional data and placeholder links](assets/demo/dashboard.png)
+
+_Released web interface, fictional server data, neutral placeholder links, and frosted panels over an original sample space background._
+
 ## Local development and preview
 
 Use Node.js **22.12+** and npm. Website build requirements are separate from the application's installation requirements.
@@ -42,7 +46,7 @@ npx playwright install chromium
 npm run check:browser
 ```
 
-`sync:content` checks that the selected tag resolves to the locked commit. `content/manifest.json` stores SHA-256 digests of source files and generated outputs. Dependency versions in `package-lock.json` keep image generation repeatable. The external dashboard attachment is archived and hash-pinned because it is linked from the README rather than stored in Git. A changed attachment must be explicitly reviewed and re-pinned.
+`sync:content` checks that the selected tag resolves to the locked commit. `content/manifest.json` stores SHA-256 digests of source files and generated outputs. Dependency versions in `package-lock.json` keep image generation repeatable. The web dashboard uses the owner-requested privacy-safe demo capture in `assets/demo/`, generated from the released interface with fictional fixtures. Its digest and source commit are checked during sync. The retired real-host image is never fetched. Only the README installation, update, and configuration sections are imported, omitting its old image reference. See [demo capture notes](assets/demo/README.md).
 
 For an update, verify the new live published release, inspect relevant source changes, update the lock, sync, review the resulting diff and curated explanations, update known discrepancies, and rebuild. Update the lock's APK URL/digest and F-Droid observation deliberately. Do not infer the latest release from application HEAD. Full rules are in [AGENTS.md](AGENTS.md).
 
@@ -62,14 +66,14 @@ The website repository is [leodenglovescode/CarbonPanel-Website](https://github.
 
 The deployable artifact is **`dist/`**. The Cloudflare Pages configuration uses:
 
-| Setting                  | Value                                        |
-| ------------------------ | -------------------------------------------- |
-| Build command            | `npm run build`                              |
-| Output directory         | `dist`                                       |
-| Root directory           | Repository root                              |
-| Node version             | `22` (22.12 or newer)                        |
-| Framework preset         | None / static                                |
-| Production custom domain | `carbonpanel.org` |
+| Setting                  | Value                 |
+| ------------------------ | --------------------- |
+| Build command            | `npm run build`       |
+| Output directory         | `dist`                |
+| Root directory           | Repository root       |
+| Node version             | `22` (22.12 or newer) |
+| Framework preset         | None / static         |
+| Production custom domain | `carbonpanel.org`     |
 
 Use clean directory URLs with their own `index.html`. Do not add an SPA catch-all rewrite: the site already supplies every route and `404.html`. `_headers` includes a restrictive self-only Content Security Policy, frame protection, and immutable caching only for Vite's hashed assets. Canonicals and sitemap already use `https://carbonpanel.org`; change these if choosing another production hostname. No Cloudflare SDK or Worker backend is required.
 

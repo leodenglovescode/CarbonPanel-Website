@@ -1,5 +1,6 @@
 {
-  "checkedAt": "2026-12-01T06:35:14.675Z",
+  "baseUrl": "http://127.0.0.1:4173",
+  "checkedAt": "2026-12-01T09:37:11.535Z",
   "viewports": [
     1440,
     768,
@@ -18,6 +19,5 @@
     "native disclosures without JavaScript",
     "prerendered docs and downloads without JavaScript"
   ],
-  "failures": [],
-  "baseUrl": "https://carbonpanel.pages.dev"
+  "failures": []
 }

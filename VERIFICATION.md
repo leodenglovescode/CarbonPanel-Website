@@ -31,7 +31,7 @@ Machine-readable evidence: `upstream.lock.json`, `content/release-verification.j
 | Storage | `docs/NAS.md` | Read-only Linux MD RAID, LVM, fan/PWM reporting when exposed. No hardware RAID/ZFS control or universal hardware compatibility claim. |
 | Files | README and `docs/file-browser-ux.md` | Read-only browsing, previews, search, and downloads. Service account permissions and published preview limits apply. |
 | Android requirements | `android/app/build.gradle.kts`, F-Droid listing | minSdk 26, Android 8.0+. |
-| Branding and images | `assets/branding/`, README image attachment, `fastlane/.../phoneScreenshots/` | Real MIT-licensed assets. Android demo data is explicitly labeled. |
+| Branding and images | `assets/branding/`, isolated released-UI demo capture, `fastlane/.../phoneScreenshots/` | Real released UI and branding; fictional web/Android data is labeled; web wallpaper is an original AI-generated sample. |
 
 The installer was syntax-checked with `bash -n`; it was **not executed**. Website validation does not install or modify CarbonPanel on a server. The application repository remained read-only, with no changes to its working tree.
 
@@ -40,7 +40,7 @@ The installer was syntax-checked with `bash -n`; it was **not executed**. Websit
 1. The pinned Android README still says F-Droid inclusion has not been accepted. The release notes, FAQ, and live listing establish that CarbonPanel is included. The website links to the live listing and records its independently observed version.
 2. Device-revocation instructions differ among README, FAQ, and Android README. The actual settings interface places the Revoke control under Active Sessions. Generated references remain unchanged; adjacent website guidance and `/sources/` explain the discrepancy.
 3. The server updater tracks branches by default, while GitHub releases publish Android APKs. The site's initial command pins both installer source and target tag; it explains that a plain subsequent update can include newer development work.
-4. The README dashboard capture has no published capture version. It is labeled as an actual README capture, not as a v1.8.0-specific screenshot. Pictured quick links are bookmarks, not claimed integrations.
+4. At the owner’s explicit request, the real-host image was replaced on the website and both GitHub READMEs by an isolated capture of the v1.8.0 web interface with fictional metrics, storage, and neutral placeholder links. The space wallpaper is AI-generated; the interface is real. The visible demo annotation distinguishes it from a live host. Current website assets and sync inputs no longer include the retired image. Historical commits, GitHub attachments, and earlier deployment snapshots are not erased by replacing current images.
 5. Android screenshot assets can predate individual release changes: the supplied picker capture still shows a footer removed in v1.8.0. These are genuine upstream assets with fictional demo data, rather than recreated interfaces.
 6. No minimum CPU/RAM requirement or guarantee for every NAS/vendor kernel is published. The website avoids inventing one and preserves upstream compatibility limits.
 
@@ -56,3 +56,11 @@ The installer was syntax-checked with `bash -n`; it was **not executed**. Websit
 - The patched build dependencies report zero known npm audit vulnerabilities at installation. About 2.5 KiB of uncompressed browser JavaScript is emitted; no Vue runtime, markdown renderer, or client router is shipped.
 
 The initial local build prepared `public/_headers`, canonical metadata, sitemap, and deployment instructions. Deployment-specific checks for routing, TLS, headers, and DNS are recorded in DEPLOYMENT.md.
+
+## Owner-requested demo image replacement
+
+On 2026-12-01, the owner authorized replacing the web image on the website and both GitHub READMEs. The new screenshot captures the actual pinned frontend against isolated fictional API/WebSocket fixtures, with placeholder `.invalid` links and original letter icons. Supported settings provide a 14px backdrop blur and 28% surface transparency, producing substantial frosted panels over an original AI-generated space wallpaper. No application controls were generated or reconstructed.
+
+The main repository update is commit `236830e62781b65fe2d8716b1fb9e92c6d6ed88a` and changes only `README.md` and `assets/screenshots/carbonpanel-web-demo.png`. Its local application checkout remains unchanged. No release tags or application code changed; website feature verification remains pinned to v1.8.0. The website README, hero, image captions, source record, and Open Graph preview reference the same demo. Current real-host image assets and the old attachment reference in the generated README import have been removed; guards prevent sync from restoring them. Earlier Git history, original attachments, and historical deployments remain outside this replacement.
+
+The production build, content/asset hash checks, internal links, and 28 responsive browser combinations pass with the new image. Capture provenance and the exact wallpaper-generation prompt are in `assets/demo/README.md`; machine-readable evidence is in `content/demo-verification.json`.

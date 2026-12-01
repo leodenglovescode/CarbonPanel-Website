@@ -1,23 +1,4 @@
-<p align="center"><img src="assets/branding/carbonpanel-logo.svg" width="160" alt="CarbonPanel logo" /></p>
-
-# CarbonPanel
-
-![Project Status](https://img.shields.io/badge/status-active-00C853?style=for-the-badge)
-![GitHub License](https://img.shields.io/github/license/leodenglovescode/CarbonPanel?style=for-the-badge)
-![GitHub last commit](https://img.shields.io/github/last-commit/leodenglovescode/CarbonPanel?style=for-the-badge)
-<br/><br/>
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Vue](https://img.shields.io/badge/Vue-3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-
-A lightweight, self-hosted server monitoring panel. No bs, no paywall.
-
-Monitor CPU, memory, GPU, disks, network traffic, and processes from a web
-browser or the native Android app. Manage services and sites, browse files,
-and install panel updates from the web interface.
-
-<img width="1279" height="634" alt="CarbonPanel dashboard" src="https://github.com/user-attachments/assets/b37ce570-fb52-4935-8827-30ce5b3d1d16" />
+# CarbonPanel release reference
 
 ## Install
 
@@ -44,49 +25,6 @@ and nginx sites. The native installer is the supported deployment method.
 The retained `docker/` nginx snippets are legacy integration helpers, not a
 standalone deployment.
 
-## Features
-
-- **Live monitoring** — CPU, memory, GPU, disk, network, and process metrics over WebSocket.
-- **NAS monitoring** — read-only Linux software RAID, LVM, and fan/PWM status where exposed by the kernel.
-- **Service management** — browse, start, stop, restart, enable, and disable supported services.
-- **Sites and apps** — manage tracked services, inspect logs and configuration, and identify listening ports.
-- **Disk tools** — partition information, filesystem checks, and unmounting removable storage.
-- **Read-only file browser** — list/grid views, path navigation, search, sorting, previews, and downloads on web and Android. No file editing or deletion.
-- **Customizable dashboard** — automatic card placement or a saved manual layout, themes, backgrounds, colors, fonts, and surface transparency.
-- **Account security** — revocable sessions, optional TOTP two-factor authentication, passkeys on trusted HTTPS hostnames, and HTTPS-only Android connections.
-- **In-panel updates** — check for releases, follow installation progress, and recover with automatic rollback on failed deployment or health checks.
-
-Settings are grouped into General, Appearance, Notifications, Account & security,
-and Server, with search across all groups. Automatic placement is under
-**Settings → General → Dashboard layout**.
-
-The file browser uses the CarbonPanel service account's filesystem permissions.
-Images, audio, and video preview where supported by the client; Markdown and code
-files have formatted previews. Text previews are limited to 1 MiB, while larger
-files can still be downloaded. See the [file browser details](docs/file-browser-ux.md)
-and [NAS compatibility guide](docs/NAS.md) for capabilities and limitations.
-
-## Android app
-
-Download the APK from [GitHub Releases](https://github.com/leodenglovescode/CarbonPanel/releases/latest).
-
-To connect, open **Settings → Account & security → Paired Devices** in the web
-panel and scan the pairing QR code with the Android app. Pairing supports
-HTTPS endpoints and binds the installer's self-signed certificate to the device.
-Pairings stay valid until revoked in Paired Devices by default. An optional
-`DEVICE_TOKEN_EXPIRE_DAYS` setting can limit new pairings; existing tokens keep
-their original expiry and expired pairings need a fresh QR scan.
-
-The native app supports multiple servers, monitoring widgets, file previews,
-and downloads through Android's save picker. Server backgrounds are shared
-with the panel; the server chooser background is configured locally in the app.
-Long-press and drag server cards to save their order. An optional biometric app
-lock is available in App settings, with the device screen-lock credential as a fallback.
-
-![Android app screenshots using demo data](assets/store/screenshots/contact-sheet.png)
-
-[F-Droid submission](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56044)
-· [Android setup and development](android/README.md)
 
 ## Updating
 
@@ -120,6 +58,7 @@ configuration, certificates and database backups are preserved. Older temporary
 bootstrap clones without ownership markers are not automatically deleted; new
 updates clean up their bootstrap clone on exit.
 
+
 ## Configuration
 
 Local development reads `backend/.env`; managed installations read
@@ -138,40 +77,3 @@ and initial credentials.
 | `DATABASE_URL` | `sqlite+aiosqlite:///./carbonpanel.db` | Database connection string |
 | `METRICS_INTERVAL_SECONDS` | `2.0` | Metrics collection interval |
 | `PROCESS_LIMIT` | `25` | Maximum processes displayed |
-
-## Local development
-
-```bash
-make setup   # install dependencies, generate secrets, migrate DB, seed admin
-make dev     # start backend and frontend with automatic reload
-```
-
-| URL | Service |
-|---|---|
-| `http://localhost:5174` | Frontend (Vite) |
-| `http://localhost:8010/api/v1` | Backend API |
-
-`make dev` applies pending database migrations and stops both services when either
-exits or Ctrl+C is pressed. HTTP is available for development; installed panels
-use HTTPS.
-
-Other commands: `make backend`, `make frontend`, `make lint`.
-
-## FAQ
-
-See the [frequently asked questions](docs/faq.md) for Android pairing, server
-ordering, live previews, and passkey sign-in.
-
-## Technical documentation
-
-- [Android client](android/README.md)
-- [Android build reproducibility](docs/android-reproducibility.md)
-- [F-Droid build and update configuration](fdroid/README.md)
-- [Brand assets](assets/branding/README.md)
-- [Store screenshots](assets/store/README.md)
-
-**Backend:** Python, FastAPI, SQLAlchemy, Alembic, SQLite, psutil.
-**Frontend:** Vue 3, TypeScript, Vite, Pinia, Chart.js.
-**Android:** Kotlin, Jetpack Compose, Retrofit, Glance.
-
-Idea and logic by @leodenglovescode, code assisted by AI.

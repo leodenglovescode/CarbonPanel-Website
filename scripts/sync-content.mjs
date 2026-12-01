@@ -43,10 +43,27 @@ try {
     const data = fromGit(path);
     manifest.files[path] = hash(data);
     if (lock.documents.includes(path)) {
+      // Import only the README sections the site renders; omit the retired real-host image link.
+      const snapshot =
+        path === "README.md"
+          ? Buffer.from(
+              "# CarbonPanel release reference\n\n" +
+                ["Install", "Updating", "Configuration"]
+                  .map((name) => {
+                    const text = data.toString();
+                    const start = text.indexOf(`\n## ${name}\n`);
+                    if (start < 0)
+                      throw new Error(`Missing README section: ${name}`);
+                    const end = text.indexOf("\n## ", start + 1);
+                    return text.slice(start + 1, end < 0 ? undefined : end);
+                  })
+                  .join("\n\n"),
+            )
+          : data;
       const destination = `content/upstream/${path}`;
       await mkdir(join(destination, ".."), { recursive: true });
-      await writeFile(destination, data);
-      manifest.outputs[destination] = hash(data);
+      await writeFile(destination, snapshot);
+      manifest.outputs[destination] = hash(snapshot);
     }
   }
   for (const name of ["carbonpanel-mark.svg", "carbonpanel-logo.svg"]) {
@@ -68,35 +85,24 @@ try {
     await writeFile(destination, output);
     manifest.outputs[destination] = hash(output);
   }
-  // The README links to an external attachment: archive the original and pin its digest.
-  const screenshotPath = "content/upstream/dashboard.png";
-  let original;
-  try {
-    original = await readFile(screenshotPath);
-  } catch {
-    original = execFileSync(
-      "curl",
-      [
-        "-fLsS",
-        "--connect-timeout",
-        "10",
-        "--max-time",
-        "45",
-        lock.dashboard.url,
-      ],
-      { maxBuffer: 24 * 1024 * 1024 },
-    );
+  // The owner requested a privacy-safe capture rather than the real-host README attachment.
+  const screenshotPath = lock.dashboard.source;
+  const original = await readFile(screenshotPath);
+  if (hash(original) !== lock.dashboard.sha256)
+    throw new Error("Demo dashboard digest mismatch");
+  for (const path of [
+    screenshotPath,
+    "assets/demo/space-background.png",
+    "assets/demo/capture.json",
+  ]) {
+    manifest.outputs[path] = hash(await readFile(path));
   }
-  if (lock.dashboard.sha256 && hash(original) !== lock.dashboard.sha256)
-    throw new Error("Dashboard digest mismatch");
-  await writeFile(screenshotPath, original);
-  manifest.outputs[screenshotPath] = hash(original);
   for (const width of [1280, 2560]) {
     const output = await sharp(original)
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: 88 })
       .toBuffer();
-    const destination = `public/images/dashboard-${width}.webp`;
+    const destination = `public/images/dashboard-demo-${width}.webp`;
     await writeFile(destination, output);
     manifest.outputs[destination] = hash(output);
   }

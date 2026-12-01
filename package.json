@@ -11,7 +11,8 @@
     "verify:content": "node scripts/verify-content.mjs",
     "check:links": "node scripts/check-site.mjs",
     "check:external": "node scripts/check-external.mjs",
-    "check:browser": "node scripts/check-browser.mjs"
+    "check:browser": "node scripts/check-browser.mjs",
+    "capture:demo": "node scripts/capture-demo.mjs"
   },
   "dependencies": {
     "vue": "^3.5.25"

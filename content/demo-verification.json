@@ -1,0 +1,31 @@
+{
+  "capture": {
+    "release": "v1.8.0",
+    "commit": "f54d83f129d8a1166fa70310728e0d35db68ef17",
+    "kind": "released-web-ui-with-fictional-fixtures",
+    "viewport": {
+      "width": 1600,
+      "height": 900,
+      "deviceScaleFactor": 1.6
+    },
+    "output": "assets/demo/dashboard.png",
+    "sha256": "6dfd07fb4e0861fe0a069f6e92012cc2ccfd4da2f1b003c69de60e637f5d1fb4",
+    "frontendIndexSha256": "2dc218b4e529843ddaa7e8ce3e576e35e9b181904bfc53f643a06c0f051de01f",
+    "background": "space-background.png",
+    "notes": "Actual released interface, supported custom background and surface-transparency settings, fictional metrics and storage, reserved .invalid placeholder links and original letter icons. A DEMO annotation is added to the capture. No real backend, credentials, host data, or third-party logos used."
+  },
+  "mainRepositoryUpdate": {
+    "repository": "https://github.com/leodenglovescode/CarbonPanel",
+    "commit": "236830e62781b65fe2d8716b1fb9e92c6d6ed88a",
+    "parent": "f54d83f129d8a1166fa70310728e0d35db68ef17",
+    "changedPaths": [
+      "README.md",
+      "assets/screenshots/carbonpanel-web-demo.png"
+    ],
+    "localApplicationCheckoutModified": false
+  },
+  "backgroundSha256": "9e978cb14b54435ad44083264360a82cef51657f115436e02de45e29507e1f68",
+  "retiredCurrentAssetsRemoved": true,
+  "retiredAssetRestorationGuard": "npm run verify:content",
+  "applicationCodeChanged": false
+}
