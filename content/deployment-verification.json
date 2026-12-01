@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-01T06:36:11.606000+00:00",
+  "baseUrl": "https://carbonpanel.pages.dev",
+  "deploymentId": "f1293991-7b4b-4798-88d8-b6ed031dd333",
+  "commit": "e8995f44f79d7051d1566965e14f3472f4985c69",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/docs/",
+      "status": 200
+    },
+    {
+      "path": "/docs/storage/",
+      "status": 200
+    },
+    {
+      "path": "/docs/files/",
+      "status": 200
+    },
+    {
+      "path": "/android/",
+      "status": 200
+    },
+    {
+      "path": "/faq/",
+      "status": 200
+    },
+    {
+      "path": "/sources/",
+      "status": 200
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/this-page-does-not-exist",
+      "status": 404
+    },
+    {
+      "path": "/assets/index-DMhCjAD1.js",
+      "status": 200,
+      "cacheControl": "public, max-age=31536000, immutable"
+    }
+  ]
+}

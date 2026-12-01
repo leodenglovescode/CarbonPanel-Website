@@ -134,6 +134,7 @@ assert.equal(
 await clipboardContext.close();
 await browser.close();
 const report = {
+  baseUrl: base,
   checkedAt: new Date().toISOString(),
   viewports: [1440, 768, 390, 320],
   pageChecks: results.length,
