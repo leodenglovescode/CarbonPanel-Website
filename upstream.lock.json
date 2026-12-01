@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/leodenglovescode/CarbonPanel",
+  "tag": "v1.8.0",
+  "commit": "f54d83f129d8a1166fa70310728e0d35db68ef17",
+  "publishedAt": "2026-12-01T04:43:45Z",
+  "verifiedAt": "2026-12-01",
+  "releaseUrl": "https://github.com/leodenglovescode/CarbonPanel/releases/tag/v1.8.0",
+  "apk": {
+    "name": "carbonpanel-v1.8.0.apk",
+    "url": "https://github.com/leodenglovescode/CarbonPanel/releases/download/v1.8.0/carbonpanel-v1.8.0.apk",
+    "sha256": "4ef6daa53d024636e225064e0dd4b9acdf127629499b7e1bacf9769969218495"
+  },
+  "fdroid": {
+    "url": "https://f-droid.org/packages/dev.carbonpanel/",
+    "observedVersion": "1.7.0",
+    "verifiedAt": "2026-12-01"
+  },
+  "dashboard": {
+    "url": "https://github.com/user-attachments/assets/b37ce570-fb52-4935-8827-30ce5b3d1d16",
+    "source": "README.md",
+    "note": "Genuine upstream README capture; capture version is unspecified. Not represented as a v1.8.0 capture. Quick links pictured are operator bookmarks, not claimed integrations.",
+    "sha256": "a3b91a102fb1f2699d39f5993107f0ceec595f67d762479308ab81cbbb98c0cf"
+  },
+  "documents": [
+    "README.md",
+    "docs/faq.md",
+    "docs/NAS.md",
+    "docs/file-browser-ux.md",
+    "android/README.md",
+    "fdroid/README.md",
+    "LICENSE"
+  ],
+  "evidence": [
+    "scripts/install-carbonpanel.sh",
+    "scripts/sysv-updater.py",
+    "backend/app/api/auth.py",
+    "backend/app/api/pairing.py",
+    "backend/app/core/pairing.py",
+    "backend/app/core/dependencies.py",
+    "backend/app/services/auth_service.py",
+    "backend/app/api/docker_api.py",
+    "backend/app/api/passkeys.py",
+    "backend/app/config.py",
+    "frontend/src/views/SettingsView.vue",
+    "android/app/build.gradle.kts",
+    ".github/workflows/android-release.yml",
+    "backend/app/services/passkey_service.py"
+  ]
+}

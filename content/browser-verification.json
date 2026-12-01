@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-01T06:12:18.858Z",
+  "viewports": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "pageChecks": 28,
+  "checks": [
+    "image loading",
+    "no horizontal overflow",
+    "single h1",
+    "theme persistence",
+    "mobile navigation and Escape key",
+    "mobile navigation without JavaScript",
+    "FAQ search and empty state",
+    "native disclosures without JavaScript",
+    "prerendered docs and downloads without JavaScript"
+  ],
+  "failures": []
+}

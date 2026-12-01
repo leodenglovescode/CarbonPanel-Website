@@ -1,0 +1,31 @@
+{
+  "name": "carbonpanel-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && vite preview --host 127.0.0.1 --port 4173",
+    "build": "npm run verify:content && vue-tsc --noEmit && vite build && vite build --ssr src/entry-server.ts --outDir .build && node scripts/prerender.mjs && node scripts/check-site.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "sync:content": "node scripts/sync-content.mjs",
+    "verify:content": "node scripts/verify-content.mjs",
+    "check:links": "node scripts/check-site.mjs",
+    "check:external": "node scripts/check-external.mjs",
+    "check:browser": "node scripts/check-browser.mjs"
+  },
+  "dependencies": {
+    "vue": "^3.5.25"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.2.8",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@types/node": "^22.19.0",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "markdown-it": "^14.1.0",
+    "playwright": "1.62.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.4",
+    "vue-tsc": "^3.1.5"
+  }
+}

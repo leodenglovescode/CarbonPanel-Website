@@ -1,0 +1,58 @@
+# CarbonPanel website verification
+
+Verified on **2026-12-01**. The website is local-only; publishing, remote repository setup, Cloudflare resources, and DNS remain deferred.
+
+## Published release
+
+- Repository: https://github.com/leodenglovescode/CarbonPanel
+- Latest published stable release: **v1.8.0**, published **2026-12-01 04:43:45 UTC** (12:43:45 Asia/Shanghai).
+- Exact tag commit: **f54d83f129d8a1166fa70310728e0d35db68ef17**.
+- Confirmed directly through GitHub's `/releases/latest` and `/commits/v1.8.0` APIs, not cached search results. The release is neither a draft nor a prerelease.
+- APK: `carbonpanel-v1.8.0.apk`, 3,461,303 bytes. Downloaded from the official release and SHA-256 verified:
+  `4ef6daa53d024636e225064e0dd4b9acdf127629499b7e1bacf9769969218495`.
+- F-Droid listing is live and showed **1.7.0**. The website dates this observation and does not promise 1.8.0 is already available there.
+
+Machine-readable evidence: `upstream.lock.json`, `content/release-verification.json`, `content/manifest.json`, `content/external-verification.json`, and `content/installer-verification.json`.
+
+## Claim checks
+
+| Subject | Source at pinned commit | Result used on the website |
+| --- | --- | --- |
+| Product scope | README, frontend, backend APIs | Self-hosted Linux monitoring and management; web interface and native Android companion. |
+| Requirements | README; `scripts/install-carbonpanel.sh` | Debian/Ubuntu, root, apt, Python 3.11+, working Node.js 18+ and npm; nginx and systemd/SysV. No invented minimum RAM specification. |
+| Installation | Installer argument parser, target resolution, TLS generation, credentials output | Download installer from exact commit, run `install --ref v1.8.0`; HTTPS port 8787 by default; generated credentials in `/opt/carbonpanel/shared/first-install.txt`. |
+| README installer URL | Live `https://carbonpanel.leodeng.dev/install.sh` | Downloaded without execution; matches pinned installer SHA-256 `2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0`. |
+| Browser authentication | `api/auth.py`, auth service, cookie dependencies, passkey service, config | Session cookies, optional TOTP; passkeys need a stable domain and browser-trusted HTTPS. Accepting a certificate warning is insufficient. |
+| Android pairing | `api/pairing.py`, `core/pairing.py`, config, Android README, actual settings interface | Reauthenticate in web settings, select HTTPS endpoints, scan a five-minute single-use QR. QR contains no password/TOTP; self-signed certificate fingerprint is bound through the QR. |
+| Pairing expiry | Config, pairing API, release notes, FAQ | New tokens default to until revoked; optional `DEVICE_TOKEN_EXPIRE_DAYS`; existing token expiry is unchanged. Browser session expiry is separate. |
+| Device revocation | `frontend/src/views/SettingsView.vue` | Create pairing under Account & security → Paired Devices; revoke under Active Sessions. Removing local Android credentials does not revoke server access. |
+| Server updates | Installer `resolve_latest_reference`, update/rollback/cleanup functions, SysV helper | Default follows an installed branch or default branch, not the latest Android release. Explicit `--ref` selects a release. Deployment/health-check failures roll back. Shared data is preserved during cleanup. |
+| Docker | `api/docker_api.py`, native installer, README | Monitor host containers and start/stop/restart existing containers; no supported CarbonPanel-in-Docker install is claimed. |
+| Storage | `docs/NAS.md` | Read-only Linux MD RAID, LVM, fan/PWM reporting when exposed. No hardware RAID/ZFS control or universal hardware compatibility claim. |
+| Files | README and `docs/file-browser-ux.md` | Read-only browsing, previews, search, and downloads. Service account permissions and published preview limits apply. |
+| Android requirements | `android/app/build.gradle.kts`, F-Droid listing | minSdk 26, Android 8.0+. |
+| Branding and images | `assets/branding/`, README image attachment, `fastlane/.../phoneScreenshots/` | Real MIT-licensed assets. Android demo data is explicitly labeled. |
+
+The installer was syntax-checked with `bash -n`; it was **not executed**. Website validation does not install or modify CarbonPanel on a server. The application repository remained read-only, with no changes to its working tree.
+
+## Documentation discrepancies and uncertainty
+
+1. The pinned Android README still says F-Droid inclusion has not been accepted. The release notes, FAQ, and live listing establish that CarbonPanel is included. The website links to the live listing and records its independently observed version.
+2. Device-revocation instructions differ among README, FAQ, and Android README. The actual settings interface places the Revoke control under Active Sessions. Generated references remain unchanged; adjacent website guidance and `/sources/` explain the discrepancy.
+3. The server updater tracks branches by default, while GitHub releases publish Android APKs. The site's initial command pins both installer source and target tag; it explains that a plain subsequent update can include newer development work.
+4. The README dashboard capture has no published capture version. It is labeled as an actual README capture, not as a v1.8.0-specific screenshot. Pictured quick links are bookmarks, not claimed integrations.
+5. Android screenshot assets can predate individual release changes: the supplied picker capture still shows a footer removed in v1.8.0. These are genuine upstream assets with fictional demo data, rather than recreated interfaces.
+6. No minimum CPU/RAM requirement or guarantee for every NAS/vendor kernel is published. The website avoids inventing one and preserves upstream compatibility limits.
+
+## Build and browser verification
+
+- Vue/TypeScript type check and both Vite client/SSR builds pass.
+- Eight complete HTML documents are prerendered; seven public routes appear in the sitemap. The 404 document is noindex.
+- Local link/asset/fragment verification passes. Exactly one h1 per page; image alt attributes and unique IDs checked.
+- Browser checks cover all seven public pages at 1440, 768, 390, and 320 pixels: 28 combinations, no horizontal overflow or broken images.
+- Light/dark selection and persistence, mobile navigation, Escape dismissal, FAQ filtering and empty state, native disclosures, clipboard contents, and no-JavaScript documentation/download/navigation checks are exercised by `npm run check:browser`.
+- Screenshot review covers desktop and phone layouts in both themes. Repeatable captures are saved to `.build/qa/` and the summary to `content/browser-verification.json`.
+- Public source/license/issues/download links are checked by `npm run check:external`. Some documentation hosts reject HEAD or a custom user agent; the checker uses normal curl requests with GET fallback. Verification results remain explicit in its JSON report.
+- The patched build dependencies report zero known npm audit vulnerabilities at installation. About 2.5 KiB of uncompressed browser JavaScript is emitted; no Vue runtime, markdown renderer, or client router is shipped.
+
+The final hosting platform's domain routing, TLS, response headers, and DNS are intentionally not tested before deployment. `public/_headers`, canonical metadata, sitemap, and deployment instructions are prepared for review.

@@ -1,0 +1,110 @@
+{
+  "checkedAt": "2026-12-01T06:11:36.239Z",
+  "tag": "v1.8.0",
+  "commit": "f54d83f129d8a1166fa70310728e0d35db68ef17",
+  "apkSha256": "4ef6daa53d024636e225064e0dd4b9acdf127629499b7e1bacf9769969218495",
+  "installerSha256": "2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0",
+  "fdroidVersion": "1.7.0",
+  "links": [
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/blob/f54d83f129d8a1166fa70310728e0d35db68ef17/LICENSE",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/issues",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/releases/tag/v1.8.0",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/releases/download/v1.8.0/carbonpanel-v1.8.0.apk",
+      "status": 200
+    },
+    {
+      "url": "https://f-droid.org/packages/dev.carbonpanel/",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/blob/f54d83f129d8a1166fa70310728e0d35db68ef17/android/README.md",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/blob/f54d83f129d8a1166fa70310728e0d35db68ef17/docs/file-browser-ux.md",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/blob/f54d83f129d8a1166fa70310728e0d35db68ef17/scripts/install-carbonpanel.sh",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/blob/f54d83f129d8a1166fa70310728e0d35db68ef17/README.md",
+      "status": 200
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/v4.14/admin-guide/pm/cpufreq.html",
+      "status": 200
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/next/admin-guide/abi-testing-files.html",
+      "status": 200
+    },
+    {
+      "url": "https://community.arm.com/oss-platforms/w/docs/528/cpufreq-dvfs",
+      "status": 200
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/md.html",
+      "status": 200
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/v5.12/hwmon/sysfs-interface.html",
+      "status": 200
+    },
+    {
+      "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/single/logical_volume_manager_administration/",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/nodejs/node/blob/main/BUILDING.md",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/blob/f54d83f129d8a1166fa70310728e0d35db68ef17/docs/NAS.md",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/blob/f54d83f129d8a1166fa70310728e0d35db68ef17/docs/faq.md",
+      "status": 200
+    },
+    {
+      "url": "https://f-droid.org/docs/FAQ_-_App_Developers/",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/commit/f54d83f129d8a1166fa70310728e0d35db68ef17",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/tree/f54d83f129d8a1166fa70310728e0d35db68ef17/docs",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/blob/f54d83f129d8a1166fa70310728e0d35db68ef17/backend/app/api/pairing.py",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/blob/f54d83f129d8a1166fa70310728e0d35db68ef17/frontend/src/views/SettingsView.vue",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/blob/f54d83f129d8a1166fa70310728e0d35db68ef17/backend/app/api/docker_api.py",
+      "status": 200
+    }
+  ]
+}

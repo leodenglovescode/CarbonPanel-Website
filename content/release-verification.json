@@ -1,0 +1,23 @@
+{
+  "tag_name": "v1.8.0",
+  "target_commitish": "master",
+  "published_at": "2026-12-01T04:43:45Z",
+  "html_url": "https://github.com/leodenglovescode/CarbonPanel/releases/tag/v1.8.0",
+  "draft": false,
+  "prerelease": false,
+  "verifiedCommit": "f54d83f129d8a1166fa70310728e0d35db68ef17",
+  "assets": [
+    {
+      "name": "carbonpanel-v1.8.0.apk",
+      "size": 3461303,
+      "digest": "sha256:4ef6daa53d024636e225064e0dd4b9acdf127629499b7e1bacf9769969218495",
+      "browser_download_url": "https://github.com/leodenglovescode/CarbonPanel/releases/download/v1.8.0/carbonpanel-v1.8.0.apk"
+    },
+    {
+      "name": "carbonpanel-version.json",
+      "size": 110,
+      "digest": "sha256:e587d7441016d07a2d355e0133c22a839fdd2e470959fa79d186b00083aff777",
+      "browser_download_url": "https://github.com/leodenglovescode/CarbonPanel/releases/download/v1.8.0/carbonpanel-version.json"
+    }
+  ]
+}

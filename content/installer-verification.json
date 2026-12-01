@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-12-01T06:08:54.611434+00:00",
+  "readmeEndpoint": "https://carbonpanel.leodeng.dev/install.sh",
+  "sha256": "2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0",
+  "matchesPinnedInstaller": true,
+  "bashSyntaxCheck": "passed (bash -n), installer not executed",
+  "installCommand": "curl -fsSL https://raw.githubusercontent.com/leodenglovescode/CarbonPanel/f54d83f129d8a1166fa70310728e0d35db68ef17/scripts/install-carbonpanel.sh -o install-carbonpanel.sh\nsudo bash install-carbonpanel.sh install --ref v1.8.0"
+}
