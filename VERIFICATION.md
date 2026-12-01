@@ -1,6 +1,6 @@
 # CarbonPanel website verification
 
-Verified on **2026-12-01**. The website is local-only; publishing, remote repository setup, Cloudflare resources, and DNS remain deferred.
+Content verified on **2026-12-01**. The owner subsequently authorized GitHub publication, Cloudflare Pages setup, and connecting **carbonpanel.org**. Hosting results are recorded separately in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Published release
 
@@ -55,4 +55,4 @@ The installer was syntax-checked with `bash -n`; it was **not executed**. Websit
 - Public source/license/issues/download links are checked by `npm run check:external`. Some documentation hosts reject HEAD or a custom user agent; the checker uses normal curl requests with GET fallback. Verification results remain explicit in its JSON report.
 - The patched build dependencies report zero known npm audit vulnerabilities at installation. About 2.5 KiB of uncompressed browser JavaScript is emitted; no Vue runtime, markdown renderer, or client router is shipped.
 
-The final hosting platform's domain routing, TLS, response headers, and DNS are intentionally not tested before deployment. `public/_headers`, canonical metadata, sitemap, and deployment instructions are prepared for review.
+The initial local build prepared `public/_headers`, canonical metadata, sitemap, and deployment instructions. Deployment-specific checks for routing, TLS, headers, and DNS are recorded in DEPLOYMENT.md.

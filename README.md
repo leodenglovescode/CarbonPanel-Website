@@ -56,11 +56,11 @@ For an update, verify the new live published release, inspect relevant source ch
 - Self-hosted fonts, genuine upstream branding, and compressed screenshots. No external runtime resources, analytics, tracking, backend, or cookies.
 - Navigation, content, downloads, and native FAQ disclosures work with JavaScript disabled. Theme selection, copy buttons, and FAQ search are enhancements.
 
-## Static deployment, for later review
+## Production deployment
 
-No Cloudflare resources, remote Git repository, deployment, domain attachment, or DNS changes have been made.
+The website repository is [leodenglovescode/CarbonPanel-Website](https://github.com/leodenglovescode/CarbonPanel-Website). It is connected to the Cloudflare Pages project **carbonpanel**, serving [carbonpanel.pages.dev](https://carbonpanel.pages.dev). The intended primary domain is **carbonpanel.org**. See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment and domain verification status.
 
-The deployable artifact is **`dist/`**. A future Cloudflare Pages configuration can use:
+The deployable artifact is **`dist/`**. The Cloudflare Pages configuration uses:
 
 | Setting                  | Value                                        |
 | ------------------------ | -------------------------------------------- |
@@ -69,11 +69,11 @@ The deployable artifact is **`dist/`**. A future Cloudflare Pages configuration 
 | Root directory           | Repository root                              |
 | Node version             | `22` (22.12 or newer)                        |
 | Framework preset         | None / static                                |
-| Production custom domain | `carbonpanel.org` — attach only after review |
+| Production custom domain | `carbonpanel.org` |
 
 Use clean directory URLs with their own `index.html`. Do not add an SPA catch-all rewrite: the site already supplies every route and `404.html`. `_headers` includes a restrictive self-only Content Security Policy, frame protection, and immutable caching only for Vite's hashed assets. Canonicals and sitemap already use `https://carbonpanel.org`; change these if choosing another production hostname. No Cloudflare SDK or Worker backend is required.
 
-Before publishing, rerun the external release/download check (a new release may need a content update), build, review browser checks, then inspect the artifact. Test `404.html` and `_headers` on the eventual hosting platform. There is intentionally no auto-publish workflow.
+Pushes to `main` automatically build and publish production through Cloudflare's GitHub integration. Preview branch deployments are disabled. Before pushing, rerun the external release/download check when needed (a new release may need a content update), build, and review relevant browser checks. No deployment credential is committed or stored as a GitHub secret. The Pages output directory is also declared in `wrangler.jsonc`.
 
 ## License and credits
 
