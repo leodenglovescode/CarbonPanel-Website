@@ -1,3 +1,4 @@
+/install.sh https://raw.githubusercontent.com/leodenglovescode/CarbonPanel/master/scripts/install-carbonpanel.sh 302
 /sources /docs/ 301
 /sources/ /docs/ 301
 /docs/storage /docs/ 301

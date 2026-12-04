@@ -10,6 +10,7 @@ const html = new Map(
 );
 let checks = 0;
 const redirects = await readFile("dist/_redirects", "utf8");
+assert.ok(redirects.includes("/install.sh https://raw.githubusercontent.com/leodenglovescode/CarbonPanel/master/scripts/install-carbonpanel.sh 302"), "Installer URL must redirect to the official current script");
 for (const retired of ["/sources/", "/docs/storage/"]) {
   assert.ok(
     !html.has(retired),
