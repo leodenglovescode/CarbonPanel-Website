@@ -25,7 +25,6 @@
   "documents": [
     "README.md",
     "docs/faq.md",
-    "docs/NAS.md",
     "docs/file-browser-ux.md",
     "android/README.md",
     "fdroid/README.md",
@@ -45,6 +44,16 @@
     "frontend/src/views/SettingsView.vue",
     "android/app/build.gradle.kts",
     ".github/workflows/android-release.yml",
-    "backend/app/services/passkey_service.py"
-  ]
+    "backend/app/services/passkey_service.py",
+    "docs/NAS.md"
+  ],
+  "installation": {
+    "command": "curl -fsSL https://carbonpanel.leodeng.dev/install.sh | sudo bash",
+    "url": "https://carbonpanel.leodeng.dev/install.sh",
+    "sourceBranch": "master",
+    "verifiedCommit": "236830e62781b65fe2d8716b1fb9e92c6d6ed88a",
+    "installerSha256": "2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0",
+    "verifiedAt": "2026-12-04",
+    "behavior": "Installer menu; Install fetches the repository default branch, without a release pin."
+  }
 }

@@ -18,15 +18,15 @@ npm run preview
 
 Open **http://127.0.0.1:4173/**. Rebuild after editing. `npm run dev` builds and starts the same production preview. Stop it with Ctrl+C.
 
-The build type-checks Vue/TypeScript, verifies upstream snapshots and assets, builds CSS and progressive enhancements with Vite, prerenders eight complete HTML documents with Vue's server renderer, and validates local links, assets, anchors, accessible image labels, page headings, and the client JavaScript budget.
+The build type-checks Vue/TypeScript, verifies upstream snapshots and assets, builds CSS and progressive enhancements with Vite, prerenders six complete HTML documents with Vue's server renderer, and validates local links, assets, anchors, accessible image labels, page headings, and the client JavaScript budget.
 
-Routes: `/`, `/docs/`, `/docs/storage/`, `/docs/files/`, `/android/`, `/faq/`, `/sources/`, plus `404.html`.
+Routes: `/`, `/docs/`, `/docs/files/`, `/android/`, `/faq/`, plus `404.html`. Retired `/sources/` and `/docs/storage/` URLs redirect to `/docs/`.
 
 ## Content verification and synchronization
 
-Current pin: **v1.8.0**, commit **f54d83f129d8a1166fa70310728e0d35db68ef17**, published 2026-12-01. The GitHub live release/commit APIs were checked; cached search results were outdated. See [VERIFICATION.md](VERIFICATION.md) and the site's `/sources/` page.
+Current pin: **v1.8.0**, commit **f54d83f129d8a1166fa70310728e0d35db68ef17**, published 2026-12-01. The GitHub live release/commit APIs were checked; cached search results were outdated. See [VERIFICATION.md](VERIFICATION.md). Verification records are kept in this repository.
 
-`upstream.lock.json` selects exact source documents and evidence files. `content/upstream/` contains generated snapshots. FAQ answers and the installation/update/configuration reference, storage guide, and file-browser guide are rendered directly from those snapshots at build time. Do not edit snapshots by hand.
+`upstream.lock.json` selects exact source documents and evidence files. `content/upstream/` contains generated snapshots. FAQ answers and the installation/update/configuration reference and file-browser guide are rendered directly from those snapshots at build time. Do not edit snapshots by hand.
 
 ```sh
 # Fetch only the locked release into a disposable Git checkout; regenerate assets/docs.
@@ -84,3 +84,5 @@ Pushes to `main` automatically build and publish production through Cloudflare's
 Website source is MIT licensed; see [LICENSE](LICENSE). CarbonPanel branding, documentation, and application captures are from the upstream MIT-licensed project, copyright 2026 Leodeng. The archived upstream license is at `content/upstream/LICENSE`.
 
 Manrope and IBM Plex Mono are self-hosted under the SIL Open Font License; package license files are copied to `public/licenses/` and included in the static output.
+
+The public install command follows the official current server installer; it is separate from the release pin used to audit capability claims and Android downloads. Personal NAS compatibility investigations are not published as general documentation.

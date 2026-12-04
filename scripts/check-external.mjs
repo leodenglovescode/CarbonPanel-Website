@@ -62,6 +62,20 @@ assert.equal(
   manifest.files["scripts/install-carbonpanel.sh"],
 );
 execFileSync("bash", ["-n"], { input: installer });
+// The public command installs the current server; release auditing remains pinned separately.
+const currentInstaller = await (await get(lock.installation.url)).text();
+assert.equal(
+  createHash("sha256").update(currentInstaller).digest("hex"),
+  lock.installation.installerSha256,
+  "Current installer changed: review its source and update the verification record",
+);
+const currentReadme = await (
+  await get(
+    `https://raw.githubusercontent.com/leodenglovescode/CarbonPanel/${lock.installation.verifiedCommit}/README.md`,
+  )
+).text();
+assert.ok(currentReadme.includes(lock.installation.command));
+execFileSync("bash", ["-n"], { input: currentInstaller });
 const fdroid = await (await get(lock.fdroid.url)).text();
 assert.ok(fdroid.includes("CarbonPanel"));
 async function files(path) {

@@ -25,14 +25,6 @@ const pages = [
     source: "README.md",
   },
   {
-    path: "/docs/storage/",
-    title: "NAS & storage",
-    description:
-      "Read-only Linux software RAID, LVM, fans, and the boundaries of hardware support.",
-    html: await document("docs/NAS.md"),
-    source: "docs/NAS.md",
-  },
-  {
     path: "/docs/files/",
     title: "File browser",
     description:
@@ -52,11 +44,6 @@ const pages = [
     description:
       "Answers from the CarbonPanel project: Android pairing, F-Droid updates, biometrics, server previews, and passkey sign-in.",
     questions,
-  },
-  {
-    path: "/sources/",
-    title: "Content sources — CarbonPanel",
-    description: `Content verification, documentation sources, and known discrepancies for CarbonPanel ${lock.tag}.`,
   },
   {
     path: "/404/",

@@ -6,15 +6,7 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 const base = process.env.PREVIEW_URL || "http://127.0.0.1:4173";
-const routes = [
-  "/",
-  "/docs/",
-  "/docs/storage/",
-  "/docs/files/",
-  "/android/",
-  "/faq/",
-  "/sources/",
-];
+const routes = ["/", "/docs/", "/docs/files/", "/android/", "/faq/"];
 await mkdir(".build/qa", { recursive: true });
 const failures = [];
 const results = [];
@@ -110,7 +102,7 @@ assert.equal(await page.locator("#navigation").isVisible(), true);
 assert.ok((await page.locator("h1").textContent()).includes("Start with"));
 assert.ok(
   (await page.locator(".command code").textContent()).includes(
-    "install --ref v1.8.0",
+    "curl -fsSL https://carbonpanel.leodeng.dev/install.sh | sudo bash",
   ),
 );
 await page.goto(base + "/android/");

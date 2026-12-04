@@ -9,6 +9,25 @@ const html = new Map(
   ),
 );
 let checks = 0;
+const redirects = await readFile("dist/_redirects", "utf8");
+for (const retired of ["/sources/", "/docs/storage/"]) {
+  assert.ok(
+    !html.has(retired),
+    `Retired internal documentation is still published: ${retired}`,
+  );
+  assert.ok(redirects.includes(`${retired} /docs/ 301`));
+}
+assert.ok(
+  html
+    .get("/docs/")
+    .includes(
+      "curl -fsSL https://carbonpanel.leodeng.dev/install.sh | sudo bash",
+    ),
+);
+assert.ok(
+  !html.get("/docs/").includes("--ref"),
+  "Primary installation must not pin an old release",
+);
 for (const [path, text] of html) {
   assert.equal(
     (text.match(/<h1[ >]/g) || []).length,

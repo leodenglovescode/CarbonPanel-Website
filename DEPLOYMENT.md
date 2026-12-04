@@ -21,13 +21,13 @@ The owner confirmed **carbonpanel.org**, correcting the dictated CarbonPound.org
 
 In [Cloudflare DNS for carbonpanel.org](https://dash.cloudflare.com/d2a4af1f1770a0f86f8063035515a56c/carbonpanel.org/dns/records), add:
 
-| Field | Value |
-| --- | --- |
-| Type | `CNAME` |
-| Name | `@` |
-| Target | `carbonpanel.pages.dev` |
-| Proxy status | Proxied |
-| TTL | Auto |
+| Field        | Value                   |
+| ------------ | ----------------------- |
+| Type         | `CNAME`                 |
+| Name         | `@`                     |
+| Target       | `carbonpanel.pages.dev` |
+| Proxy status | Proxied                 |
+| TTL          | Auto                    |
 
 After saving, check the Pages custom-domain status becomes active and verify HTTPS at `https://carbonpanel.org/`. Do not treat the custom domain as live until those checks pass. No www alias was requested or added.
 
@@ -38,3 +38,7 @@ Verify upstream changes according to AGENTS.md, run the production build and rel
 The existing Wrangler login can also deploy an already-built `dist/` with `npx wrangler pages deploy dist --project-name carbonpanel --branch main`, if a manual deployment is needed. Prefer the Git-connected build so the published artifact corresponds to a reviewed commit.
 
 The account credential used here has Pages write and zone read access. Direct DNS record API access is not included. Custom-domain activation and any remaining DNS action must be checked separately from successful Pages publication.
+
+## Documentation update — 2026-12-04
+
+The public site now has five content routes plus the 404 page. `/sources/` and `/docs/storage/` redirect permanently to `/docs/`; their old deployment records above describe the initial site. The primary installer command follows the official current server installer, without a release pin.

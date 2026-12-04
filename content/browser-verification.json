@@ -1,13 +1,13 @@
 {
   "baseUrl": "http://127.0.0.1:4173",
-  "checkedAt": "2026-12-01T09:37:11.535Z",
+  "checkedAt": "2026-12-04T08:16:25.076Z",
   "viewports": [
     1440,
     768,
     390,
     320
   ],
-  "pageChecks": 28,
+  "pageChecks": 20,
   "checks": [
     "image loading",
     "no horizontal overflow",

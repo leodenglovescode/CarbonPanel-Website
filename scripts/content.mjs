@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import MarkdownIt from "markdown-it";
 export const lock = JSON.parse(await readFile("upstream.lock.json", "utf8"));
 export const repository = lock.repository;
-export const installCommand = `curl -fsSL ${repository.replace("github.com", "raw.githubusercontent.com")}/${lock.commit}/scripts/install-carbonpanel.sh -o install-carbonpanel.sh\nsudo bash install-carbonpanel.sh install --ref ${lock.tag}`;
+
 const md = new MarkdownIt({ html: false, linkify: false, typographer: false });
 export const slug = (text) =>
   text
@@ -26,7 +26,6 @@ md.renderer.rules.link_open = (tokens, index, options, env, self) => {
       `https://upstream.invalid/${env.path}`,
     ).pathname.slice(1);
     const internal = {
-      "docs/NAS.md": "/docs/storage/",
       "docs/file-browser-ux.md": "/docs/files/",
       "docs/faq.md": "/faq/",
       "android/README.md": "/android/",
@@ -46,11 +45,18 @@ function section(name) {
   const end = readme.indexOf("\n## ", start + 1);
   return readme.slice(start + 1, end < 0 ? undefined : end);
 }
+export const installCommand = section("Install")
+  .match(/```(?:bash|sh)\n([\s\S]*?)```/)[1]
+  .trim();
+if (installCommand !== lock.installation.command)
+  throw new Error(
+    "Installer command changed; verify its current upstream source",
+  );
 export const installation = md.render(
-  [section("Install"), section("Updating"), section("Configuration")].join(
-    "\n\n",
-  ),
-  { path: "README.md" },
+  section("Configuration").replace(/^## Configuration\n/, ""),
+  {
+    path: "README.md",
+  },
 );
 const faq = await source("docs/faq.md");
 export const questions = faq
@@ -66,6 +72,8 @@ export const questions = faq
     };
   });
 export async function document(path) {
-  const text = (await source(path)).replace(/^# .+\n/, "");
+  const text = (await source(path))
+    .replace(/^# .+\n/, "")
+    .split(/\n## (?:Guidance used|Verification)\n/)[0];
   return md.render(text, { path });
 }

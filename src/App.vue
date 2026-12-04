@@ -145,7 +145,7 @@ const capabilities = [
         <div class="hero-topline">
           <span class="eyebrow">SELF-HOSTED. OPEN SOURCE. LINUX.</span
           ><a :href="release.releaseUrl" class="release-link"
-            >{{ release.tag }} <span>release notes</span></a
+            >Latest release <span>{{ release.tag }}</span></a
           >
         </div>
         <div class="hero-copy">
@@ -425,12 +425,9 @@ const capabilities = [
           </p>
           <h2 id="downloads">Official downloads</h2>
           <p>
-            The GitHub APK is
-            <a :href="release.releaseUrl">{{ release.tag }}</a>. F-Droid builds
-            and verifies releases on its own schedule; the listing showed
-            <strong>{{ release.fdroid.observedVersion }}</strong> when checked
-            on {{ release.verifiedAt }}. Check the listing for its current
-            version.
+            Download <a :href="release.releaseUrl">{{ release.tag }}</a> from
+            GitHub, or use F-Droid. F-Droid publishes updates on its own
+            schedule; check its listing for the available version.
           </p>
           <div class="download-verification">
             <p class="eyebrow">{{ release.apk.name }} · SHA-256</p>
@@ -441,14 +438,6 @@ const capabilities = [
             update signed with another key. Review the
             <a :href="release.releaseUrl">official release notes</a> before
             switching download channels.
-          </p>
-          <p class="source-note">
-            Verified against
-            <a :href="`${repo}/blob/${release.commit}/android/README.md`"
-              >Android documentation</a
-            >, the pairing implementation, and the settings interface at
-            {{ release.tag }}. See <a href="/sources/">content sources</a> for a
-            documentation discrepancy.
           </p>
         </article>
       </section>
@@ -509,19 +498,13 @@ const capabilities = [
             </summary>
             <div class="prose" v-html="question.answer"></div>
           </details>
-          <p class="source-note">
-            Answers are generated from the upstream FAQ, without independently
-            maintained copies. The web panel groups Paired Devices under Account
-            &amp; security; device revocation is under Active Sessions.
-            <a href="/sources/">Verification details</a>.
-          </p>
         </div>
       </section>
     </template>
 
     <template v-else-if="page.path.startsWith('/docs/')">
       <section class="shell page-heading docs-heading">
-        <p class="eyebrow">CARBONPANEL DOCUMENTATION · {{ release.tag }}</p>
+        <p class="eyebrow">CARBONPANEL DOCUMENTATION</p>
         <h1>
           {{ page.path === "/docs/" ? "Start with your server." : page.title }}
         </h1>
@@ -535,10 +518,6 @@ const capabilities = [
             :aria-current="page.path === '/docs/' ? 'page' : undefined"
             >Installation &amp; setup</a
           ><a
-            href="/docs/storage/"
-            :aria-current="page.path === '/docs/storage/' ? 'page' : undefined"
-            >NAS &amp; storage</a
-          ><a
             href="/docs/files/"
             :aria-current="page.path === '/docs/files/' ? 'page' : undefined"
             >File browser</a
@@ -547,12 +526,12 @@ const capabilities = [
           ><template v-if="page.path === '/docs/'"
             ><p class="eyebrow on-this-page">ON THIS PAGE</p>
             <a href="#requirements">Requirements</a
-            ><a href="#install-release">Install {{ release.tag }}</a
+            ><a href="#install-release">Install CarbonPanel</a
             ><a href="#first-login">First login</a
             ><a href="#authentication">Authentication</a
             ><a href="#update-behavior">Updates &amp; rollback</a
-            ><a href="#upstream-reference">Upstream reference</a></template
-          ><a class="source-nav" href="/sources/">Content sources</a>
+            ><a href="#configuration">Configuration</a></template
+          >
         </aside>
         <article class="prose documentation">
           <template v-if="page.path === '/docs/'"
@@ -563,34 +542,21 @@ const capabilities = [
               internet access to fetch source and dependencies. It configures
               nginx and a systemd or SysV service.
             </p>
-            <p>
-              No minimum CPU or RAM specification is published in the pinned
-              documentation. Hardware readings depend on the host and kernel;
-              consult the
-              <a href="/docs/storage/">NAS compatibility guide</a> for storage
-              limitations.
-            </p>
             <h2 id="installation-method">Install on the host</h2>
             <p>
-              The native installer is the supported deployment method.
-              CarbonPanel manages the machine it runs on. Docker container
-              monitoring does not mean that CarbonPanel itself has a supported
-              Docker deployment; the repository’s retained Docker snippets are
-              legacy helpers.
+              Install CarbonPanel directly on the Linux host. Docker support
+              manages existing containers; CarbonPanel itself uses the native
+              installer.
             </p>
-            <h2 id="install-release">Install the verified release</h2>
+            <h2 id="install-release">Install the latest version</h2>
             <p>
-              This command downloads the installer from the verified commit and
-              explicitly selects <strong>{{ release.tag }}</strong>.
-              <a
-                :href="`${repo}/blob/${release.commit}/scripts/install-carbonpanel.sh`"
-                >Review the installer</a
-              >
-              before running it with root privileges.
+              Run the official installer, then choose
+              <strong>Install</strong> in its menu. It downloads the current
+              server version.
             </p>
             <div class="command">
               <div class="command-label">
-                <span>BASH · PINNED TO {{ release.tag }}</span
+                <span>BASH</span
                 ><button data-copy hidden aria-live="polite">Copy</button>
               </div>
               <pre><code>{{ page.installCommand }}</code></pre>
@@ -645,169 +611,22 @@ const capabilities = [
               deployment or health checks trigger automatic rollback. Run
               <code>sudo carbonpanelctl rollback</code> for a manual rollback.
             </p>
-            <div class="callout">
-              <strong>Server updates track a branch by default.</strong>
-              <p>
-                GitHub releases publish Android artifacts. The server updater
-                follows the installed branch, or the repository’s default branch
-                for a tag-based install. A plain update after this pinned
-                install can therefore include newer, unreleased server work. To
-                explicitly select a release, use
-                <code>sudo carbonpanelctl update --ref {{ release.tag }}</code
-                >.
-              </p>
-            </div>
             <p>
-              Successful updates retain the running release and the previous
-              release for rollback.
-              <code>sudo carbonpanelctl purge --dry-run</code> previews cleanup;
-              <code>sudo carbonpanelctl purge</code> runs it. Shared data,
-              configuration, certificates, and database backups are preserved.
+              Server updates follow the installed branch. A normal installation
+              uses the repository’s default branch.
             </p>
-            <h2 id="upstream-reference">Reference from upstream</h2>
-            <p class="source-note">
-              The following installation, update, and configuration sections are
-              generated directly from the pinned README. Its short install
-              command uses the project’s installer endpoint and follows the
-              default branch. The command above pins the installer and target
-              release.
-            </p></template
-          >
-          <div v-html="page.html"></div>
-          <p class="source-note">
-            Source:
-            <a
-              :href="`${repo}/blob/${release.commit}/${page.source || 'README.md'}`"
-              >{{ page.source || "README.md" }} at {{ release.tag }}</a
-            >. <a href="/sources/">Verification record</a>.
-          </p>
+            <p>Updates keep the previous release available for rollback.</p>
+            <h2 id="configuration">Configuration</h2>
+            <details>
+              <summary>Configuration reference</summary>
+              <div v-html="page.html"></div>
+            </details>
+          </template>
+          <div v-if="page.path !== '/docs/'" v-html="page.html"></div>
         </article>
       </div>
     </template>
 
-    <template v-else-if="page.path === '/sources/'">
-      <section class="shell page-heading">
-        <p class="eyebrow">CONTENT PROVENANCE</p>
-        <h1>Grounded in<br /><span>the source.</span></h1>
-        <p class="lead">
-          What this website was checked against, and where the documentation
-          needs a little context.
-        </p>
-      </section>
-      <section class="shell article-layout">
-        <aside class="side-note">
-          <p class="eyebrow">VERIFIED RELEASE</p>
-          <h2>{{ release.tag }}</h2>
-          <p class="small muted">Checked {{ release.verifiedAt }}</p>
-          <a class="text-link" :href="release.releaseUrl"
-            >Official release notes</a
-          >
-        </aside>
-        <article class="prose">
-          <h2 id="release">Release and commit</h2>
-          <p>
-            Public capability claims are based on
-            <a :href="release.releaseUrl">{{ release.tag }}</a>, published
-            {{ release.publishedAt.slice(0, 10) }}. The GitHub release API and
-            commit API were checked directly.
-          </p>
-          <p class="commit">
-            <a :href="`${repo}/commit/${release.commit}`"
-              ><code>{{ release.commit }}</code></a
-            >
-          </p>
-          <p>
-            The website does not present later development work as released.
-            GitHub release tags publish Android APKs; server code at the same
-            commit is the reference for this site. Default server updates can
-            follow a newer branch revision.
-          </p>
-          <h2 id="sources">Sources of truth</h2>
-          <ul>
-            <li>
-              <a :href="`${repo}/blob/${release.commit}/README.md`">README</a>:
-              product scope, installation, and configuration.
-            </li>
-            <li>
-              <a
-                :href="`${repo}/blob/${release.commit}/scripts/install-carbonpanel.sh`"
-                >Installer</a
-              >: actual requirements, arguments, HTTPS, credentials, update
-              selection, and rollback.
-            </li>
-            <li>
-              <a :href="`${repo}/blob/${release.commit}/docs/faq.md`">FAQ</a>
-              and
-              <a :href="`${repo}/tree/${release.commit}/docs`">documentation</a
-              >: generated reference content.
-            </li>
-            <li>
-              <a
-                :href="`${repo}/blob/${release.commit}/backend/app/api/pairing.py`"
-                >Pairing implementation</a
-              >, authentication code, and the
-              <a
-                :href="`${repo}/blob/${release.commit}/frontend/src/views/SettingsView.vue`"
-                >settings interface</a
-              >: authentication and device controls.
-            </li>
-            <li>
-              <a
-                :href="`${repo}/blob/${release.commit}/backend/app/api/docker_api.py`"
-                >Docker API</a
-              >: host container monitoring and actions.
-            </li>
-            <li>
-              <a :href="release.fdroid.url">Live F-Droid listing</a> and
-              <a :href="release.releaseUrl">official release assets</a>: Android
-              distribution.
-            </li>
-          </ul>
-          <h2 id="discrepancies">Known documentation discrepancies</h2>
-          <p>
-            The pinned Android README says F-Droid inclusion has not been
-            accepted. That statement is stale: the live F-Droid listing is
-            published, and the release FAQ describes existing inclusion. The
-            listing showed {{ release.fdroid.observedVersion }} when verified,
-            so this website does not promise that F-Droid already offers
-            {{ release.tag }}.
-          </p>
-          <p>
-            The FAQ refers generally to revoking a phone in web settings; the
-            Android README names Active Sessions, while the main README mentions
-            Paired Devices. The actual settings interface places
-            <strong>Revoke</strong> under
-            <strong>Account &amp; security → Active Sessions</strong>. Pairing
-            starts under <strong>Paired Devices</strong>.
-          </p>
-          <h2 id="images">Image provenance</h2>
-          <p>
-            The web dashboard is a demo capture of the released interface at
-            {{ release.tag }}, rendered against isolated fictional fixtures.
-            Hostnames, metrics, storage, and all quick links are examples;
-            letter icons and reserved .invalid addresses replace third-party
-            projects. Frosted panels use the actual interface’s supported
-            transparency and background settings. The space wallpaper is an
-            original AI-generated sample; the interface is not generated. The
-            image includes a visible demo label. Android captures use fictional
-            demo data from the release repository and can predate individual
-            release changes, including the server picker footer removed in
-            v1.8.0.
-          </p>
-          <h2 id="sync">Repeatable documentation</h2>
-          <p>
-            Documentation and FAQ content are generated from a commit-pinned
-            upstream snapshot. File hashes guard against accidental edits.
-            Updating the pin requires a fresh release check, content sync, and
-            review of public claims and discrepancies.
-          </p>
-          <p>
-            No minimum memory requirement or universal hardware compatibility is
-            asserted where upstream does not publish one.
-          </p>
-        </article>
-      </section>
-    </template>
     <template v-else
       ><section class="shell page-heading not-found">
         <p class="eyebrow">404 · PAGE NOT FOUND</p>
@@ -835,17 +654,12 @@ const capabilities = [
       <div class="footer-links">
         <a :href="repo">Source code</a
         ><a :href="`${repo}/blob/${release.commit}/LICENSE`">MIT license</a
-        ><a :href="`${repo}/issues`">Report an issue</a
-        ><a href="/sources/">Content sources</a>
+        ><a :href="`${repo}/issues`">Report an issue</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>Open-source Linux server monitoring &amp; management.</span
-      ><span
-        >Content verified against
-        <a :href="release.releaseUrl">{{ release.tag }}</a> ·
-        {{ release.commit.slice(0, 7) }}</span
-      >
+      ><span><a :href="release.releaseUrl">Release notes</a></span>
     </div>
   </footer>
 </template>
