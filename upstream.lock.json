@@ -54,6 +54,23 @@
     "verifiedCommit": "236830e62781b65fe2d8716b1fb9e92c6d6ed88a",
     "installerSha256": "2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0",
     "verifiedAt": "2026-12-04",
-    "behavior": "Installer menu; Install fetches the repository default branch, without a release pin."
+    "behavior": "Installer menu; Install fetches the repository default branch, without a release pin.",
+    "dependencyHandling": {
+      "aptInstalls": [
+        "python3",
+        "python3-pip",
+        "python3-venv",
+        "git",
+        "build-essential",
+        "ca-certificates",
+        "curl",
+        "sudo",
+        "acl"
+      ],
+      "nginx": "apt install when nginx is missing",
+      "node": "apt install only when neither node nor nodejs exists; keep existing installation",
+      "npm": "apt install if npm is missing",
+      "checks": "Abort unless Python >=3.11, Node.js >=18, and npm are executable; no automatic replacement of old Node or alternative Python provisioning"
+    }
   }
 }

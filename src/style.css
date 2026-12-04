@@ -313,6 +313,37 @@ h1 span {
   max-width: 420px;
   padding-bottom: 5px;
 }
+.hero-install {
+  margin: -14px 0 40px;
+}
+.hero-install .command {
+  margin: 0 0 12px;
+}
+.hero-install > p {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.hero-install pre {
+  overflow-x: auto;
+}
+.hero-install .command pre code {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.command pre code {
+  font-family: var(--mono);
+}
+.install-help {
+  margin-block: 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.install-help summary {
+  cursor: pointer;
+  font-weight: 600;
+}
 .hero-description > p:first-child {
   font-size: 1.3rem;
   line-height: 1.5;
@@ -824,8 +855,9 @@ h3 {
   background: #2c3f32;
   border: 1px solid #536756;
   border-radius: 3px;
-  font-size: 0.75rem;
-  padding: 5px 10px;
+  font-size: 0.875rem;
+  min-height: 36px;
+  padding: 6px 12px;
 }
 .command pre {
   margin: 0;
@@ -1394,9 +1426,17 @@ h3 {
 }
 
 /* Keep reading text comfortable on narrow screens. */
-.prose table code { white-space: nowrap; }
-.prose th:first-child, .prose td:first-child { min-width: 190px; }
-.prose th:last-child, .prose td:last-child { min-width: 270px; }
+.prose table code {
+  white-space: nowrap;
+}
+.prose th:first-child,
+.prose td:first-child {
+  min-width: 190px;
+}
+.prose th:last-child,
+.prose td:last-child {
+  min-width: 270px;
+}
 .capability-list article > p:last-child,
 .detail-columns p,
 .prose,

@@ -12,6 +12,7 @@ const pages = [
   {
     path: "/",
     title: "CarbonPanel — Linux server monitoring & management",
+    installCommand,
     description:
       "An open-source, self-hosted Linux server monitoring and management panel. Live metrics, host services, disks, Docker containers, and a native Android companion.",
   },

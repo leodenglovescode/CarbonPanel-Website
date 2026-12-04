@@ -25,6 +25,14 @@ assert.ok(
     ),
 );
 assert.ok(
+  html
+    .get("/")
+    .includes(
+      "curl -fsSL https://carbonpanel.leodeng.dev/install.sh | sudo bash",
+    ),
+  "Homepage must expose the installer without JavaScript",
+);
+assert.ok(
   !html.get("/docs/").includes("--ref"),
   "Primary installation must not pin an old release",
 );

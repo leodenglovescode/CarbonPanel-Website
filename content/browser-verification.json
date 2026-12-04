@@ -1,6 +1,6 @@
 {
-  "baseUrl": "http://127.0.0.1:4173",
-  "checkedAt": "2026-12-04T08:16:25.076Z",
+  "baseUrl": "http://127.0.0.1:4174",
+  "checkedAt": "2026-12-04T08:26:26.454Z",
   "viewports": [
     1440,
     768,
@@ -9,6 +9,8 @@
   ],
   "pageChecks": 20,
   "checks": [
+    "homepage and guide use the same installer command; both copy buttons work",
+    "homepage installer command is available without JavaScript",
     "image loading",
     "no horizontal overflow",
     "single h1",

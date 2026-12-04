@@ -72,3 +72,11 @@ The owner requested the current installation command and removal of personal NAS
 The current README and installer were checked against master commit `236830e62781b65fe2d8716b1fb9e92c6d6ed88a`. The installer endpoint still matches SHA-256 `2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0`, and `bash -n` passes. It was not executed. The `installation` entry in upstream.lock.json records this check separately from the release pin.
 
 `/sources/` and `/docs/storage/` are no longer generated or linked and redirect permanently to `/docs/`. The personal NAS guide is retained only as an upstream source digest, not a copied website document. Public file-browser content omits internal design/QA reference sections. The installation page no longer duplicates upstream Install/Updating sections; configuration is an optional disclosure. Audit details remain in repository records.
+
+## Installer dependency handling and homepage command — 2026-12-04
+
+Reviewed the actual live `scripts/install-carbonpanel.sh` implementation at the recorded current upstream commit, including `install_os_prerequisites`, `install_or_update`, `ensure_backend_env`, `ensure_tls_cert`, and `show_menu`. The endpoint's digest remains the one recorded in `upstream.lock.json`; the script was read and syntax-checked, never executed.
+
+The installer installs Python/build dependencies through apt, reuses nginx and Node when present, attempts apt installation when they are missing, and attempts npm installation if absent. It then checks Python 3.11+ and Node.js 18+. It does not explicitly request an upgrade of an existing Node binary, or provision a newer Python outside the configured apt sources. These are version checks, not blanket instructions to preinstall runtimes manually. The download bootstrap still needs curl and root/sudo access before its dependency steps can run.
+
+The homepage now renders the same official install command as the guide, through a shared component. Main guidance describes apt-based dependency setup; runtime-version details and missing-curl instructions are available in a troubleshooting disclosure. First install generates credentials and self-signed HTTPS, builds the application, and provisions the selected init service. Browser checks cover copying the command from both pages and reading it without JavaScript.

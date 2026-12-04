@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import release from "../upstream.lock.json";
+import InstallCommand from "./components/InstallCommand.vue";
 defineProps<{
   page: {
     path: string;
@@ -162,6 +163,14 @@ const capabilities = [
             </div>
           </div>
         </div>
+        <div class="hero-install">
+          <InstallCommand :command="page.installCommand!" />
+          <p>
+            Run on Debian or Ubuntu, then choose <strong>1 · Install</strong>.
+            The installer sets up dependencies and the panel.
+            <a href="/docs/">Installation guide</a>
+          </p>
+        </div>
         <figure class="dashboard-figure">
           <div class="screenshot-header">
             <span>THE WEB PANEL</span><span>YOUR HOST, AT A GLANCE</span>
@@ -305,7 +314,8 @@ const capabilities = [
           <p class="eyebrow">ON YOUR OWN HARDWARE</p>
           <h2>Put your server<br />in clear view.</h2>
           <p class="muted">
-            Debian or Ubuntu · root access · Python 3.11+ · Node.js 18+
+            Debian or Ubuntu · root or sudo access · dependencies handled by the
+            installer
           </p>
         </div>
         <div>
@@ -537,10 +547,9 @@ const capabilities = [
           <template v-if="page.path === '/docs/'"
             ><h2 id="requirements">Before you install</h2>
             <p>
-              Use a Debian or Ubuntu host with root access, Python 3.11 or
-              newer, and Node.js 18 or newer. The installer uses apt and needs
-              internet access to fetch source and dependencies. It configures
-              nginx and a systemd or SysV service.
+              Use a Debian or Ubuntu server with <code>apt</code>, internet
+              access, and root or sudo access. Run the command in your server’s
+              terminal; the installer handles dependency setup.
             </p>
             <h2 id="installation-method">Install on the host</h2>
             <p>
@@ -551,20 +560,41 @@ const capabilities = [
             <h2 id="install-release">Install the latest version</h2>
             <p>
               Run the official installer, then choose
-              <strong>Install</strong> in its menu. It downloads the current
+              <strong>1 · Install</strong> in its menu. It downloads the current
               server version.
             </p>
-            <div class="command">
-              <div class="command-label">
-                <span>BASH</span
-                ><button data-copy hidden aria-live="polite">Copy</button>
-              </div>
-              <pre><code>{{ page.installCommand }}</code></pre>
-            </div>
+            <InstallCommand :command="page.installCommand!" />
             <p>
               If you are already root, omit <code>sudo</code>. The installer
               also provides the <code>carbonpanelctl</code> control command.
             </p>
+            <h3>What the installer does</h3>
+            <p>
+              It installs Python, Git, and build tools through <code>apt</code>;
+              installs nginx and Node.js if missing; and installs npm if needed.
+              It then builds CarbonPanel, generates an initial password and a
+              self-signed HTTPS certificate, and configures a systemd or SysV
+              service.
+            </p>
+            <details class="install-help">
+              <summary>If curl is missing or a dependency check fails</summary>
+              <p>
+                The download command needs <code>curl</code> before the
+                installer can start. If your shell reports “curl: command not
+                found”, install it with
+                <code
+                  >sudo apt-get update &amp;&amp; sudo apt-get install -y
+                  curl</code
+                >, then run the command again. Omit <code>sudo</code> when
+                logged in as root.
+              </p>
+              <p>
+                The installer checks for Python 3.11+ and a working Node.js 18+
+                with npm. It uses your system’s apt packages and reuses an
+                existing Node.js installation. If a version check fails, update
+                the runtime and run the installer again.
+              </p>
+            </details>
             <h2 id="first-login">Open the panel</h2>
             <ol>
               <li>

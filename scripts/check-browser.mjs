@@ -1,6 +1,9 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, mkdir, readFile } from "node:fs/promises";
+const { installation } = JSON.parse(
+  await readFile("upstream.lock.json", "utf8"),
+);
 const browser = await chromium.launch({
   headless: true,
   args: ["--no-sandbox"],
@@ -92,6 +95,11 @@ const context = await browser.newContext({
   viewport: { width: 390, height: 844 },
 });
 const page = await context.newPage();
+await page.goto(base + "/");
+assert.equal(
+  (await page.locator(".hero-install code").textContent()).trim(),
+  installation.command,
+);
 await page.goto(base + "/faq/");
 assert.equal(await page.locator(".faq-item").count(), 7);
 await page.locator(".faq-item summary").first().focus();
@@ -114,15 +122,20 @@ const clipboardContext = await browser.newContext({
   permissions: ["clipboard-read", "clipboard-write"],
 });
 const clipboardPage = await clipboardContext.newPage();
-await clipboardPage.goto(base + "/docs/");
-const expectedCommand = await clipboardPage
-  .locator(".command code")
-  .textContent();
-await clipboardPage.getByRole("button", { name: "Copy", exact: true }).click();
-assert.equal(
-  await clipboardPage.evaluate(() => navigator.clipboard.readText()),
-  expectedCommand,
-);
+for (const route of ["/", "/docs/"]) {
+  await clipboardPage.goto(base + route);
+  assert.equal(
+    (await clipboardPage.locator(".command code").textContent()).trim(),
+    installation.command,
+  );
+  await clipboardPage
+    .getByRole("button", { name: "Copy", exact: true })
+    .click();
+  assert.equal(
+    await clipboardPage.evaluate(() => navigator.clipboard.readText()),
+    installation.command,
+  );
+}
 await clipboardContext.close();
 await browser.close();
 const report = {
@@ -131,6 +144,8 @@ const report = {
   viewports: [1440, 768, 390, 320],
   pageChecks: results.length,
   checks: [
+    "homepage and guide use the same installer command; both copy buttons work",
+    "homepage installer command is available without JavaScript",
     "image loading",
     "no horizontal overflow",
     "single h1",
