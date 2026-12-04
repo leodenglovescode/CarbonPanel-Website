@@ -42,3 +42,7 @@ The account credential used here has Pages write and zone read access. Direct DN
 ## Documentation update — 2026-12-04
 
 The public site now has five content routes plus the 404 page. `/sources/` and `/docs/storage/` redirect permanently to `/docs/`; their old deployment records above describe the initial site. The primary installer command follows the official current server installer, without a release pin.
+
+## Canonical installer route — 2026-12-04
+
+The custom domain is now serving the site. `https://carbonpanel.org/install.sh` is a static Pages HTTP 302 redirect to `https://raw.githubusercontent.com/leodenglovescode/CarbonPanel/master/scripts/install-carbonpanel.sh`. `curl -fsSL` follows it to the official current installer. The old `carbonpanel.leodeng.dev` endpoint remains available for existing instructions. This adds no Worker backend and does not duplicate the installer.

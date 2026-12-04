@@ -110,7 +110,7 @@ assert.equal(await page.locator("#navigation").isVisible(), true);
 assert.ok((await page.locator("h1").textContent()).includes("Start with"));
 assert.ok(
   (await page.locator(".command code").textContent()).includes(
-    "curl -fsSL https://carbonpanel.leodeng.dev/install.sh | sudo bash",
+    "curl -fsSL https://carbonpanel.org/install.sh | sudo bash",
   ),
 );
 await page.goto(base + "/android/");

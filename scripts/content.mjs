@@ -45,13 +45,19 @@ function section(name) {
   const end = readme.indexOf("\n## ", start + 1);
   return readme.slice(start + 1, end < 0 ? undefined : end);
 }
-export const installCommand = section("Install")
-  .match(/```(?:bash|sh)\n([\s\S]*?)```/)[1]
-  .trim();
-if (installCommand !== lock.installation.command)
-  throw new Error(
-    "Installer command changed; verify its current upstream source",
-  );
+// The install command follows the separately audited current server README.
+// Capability documentation and Android downloads remain pinned to the release.
+const installerVerification = JSON.parse(
+  await readFile("content/installer-verification.json", "utf8"),
+);
+export const installCommand = lock.installation.command;
+if (
+  installerVerification.installCommand !== installCommand ||
+  installerVerification.readmeEndpoint !== lock.installation.url ||
+  installerVerification.sourceCommit !== lock.installation.verifiedCommit ||
+  installerVerification.sha256 !== lock.installation.installerSha256
+)
+  throw new Error("Installer command changed; verify its current upstream source");
 export const installation = md.render(
   section("Configuration").replace(/^## Configuration\n/, ""),
   {

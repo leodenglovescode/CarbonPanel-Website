@@ -22,14 +22,14 @@ assert.ok(
   html
     .get("/docs/")
     .includes(
-      "curl -fsSL https://carbonpanel.leodeng.dev/install.sh | sudo bash",
+      "curl -fsSL https://carbonpanel.org/install.sh | sudo bash",
     ),
 );
 assert.ok(
   html
     .get("/")
     .includes(
-      "curl -fsSL https://carbonpanel.leodeng.dev/install.sh | sudo bash",
+      "curl -fsSL https://carbonpanel.org/install.sh | sudo bash",
     ),
   "Homepage must expose the installer without JavaScript",
 );

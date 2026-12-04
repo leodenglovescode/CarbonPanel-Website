@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-04T08:16:46.266Z",
-  "readmeEndpoint": "https://carbonpanel.leodeng.dev/install.sh",
+  "checkedAt": "2026-12-04T08:34:30.160531Z",
+  "readmeEndpoint": "https://carbonpanel.org/install.sh",
   "sha256": "2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0",
   "matchesPinnedInstaller": true,
   "bashSyntaxCheck": "passed (bash -n), installer not executed",
-  "installCommand": "curl -fsSL https://carbonpanel.leodeng.dev/install.sh | sudo bash",
-  "sourceCommit": "236830e62781b65fe2d8716b1fb9e92c6d6ed88a",
+  "installCommand": "curl -fsSL https://carbonpanel.org/install.sh | sudo bash",
+  "sourceCommit": "ab69f09e957183e6da909c6cec6a3b5e13d208f3",
   "behavior": "Installer menu; Install fetches the repository default branch, without a release pin."
 }
