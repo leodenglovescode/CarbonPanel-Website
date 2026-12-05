@@ -294,26 +294,19 @@ h3 {
   line-height: 1.75;
   color: var(--muted);
 }
-.hero-start {
-  margin-top: 24px;
-  margin-bottom: 32px;
+.hero-setup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 18px;
+  margin-block: 28px 36px;
+  align-items: center;
 }
-.product-details.installation {
-  padding-top: 0;
-}
-.product-details.installation > h2 {
-  padding-top: 0;
-}
-.home-install .command {
-  margin: 0 0 12px;
-}
-.home-install > p {
-  font-size: 0.875rem;
+.home-install { min-width: 0; }
+.hero-setup .command { margin: 0; }
+.setup-note {
+  grid-column: 1 / -1;
   color: var(--muted);
-  line-height: 1.7;
-}
-.home-install .command pre code {
-  font-size: 1rem;
+  font-size: 0.8125rem;
 }
 .dashboard-image {
   width: 100%;
@@ -900,13 +893,11 @@ h3 {
     margin-top: 16px;
     font-size: 1rem;
   }
-  .hero-start {
-    margin-top: 20px;
-    margin-bottom: 28px;
+  .hero-setup {
+    grid-template-columns: 1fr;
+    margin-block: 24px 30px;
   }
-  .home-install .command pre code {
-    font-size: 0.875rem;
-  }
+  .hero-start { justify-self: start; }
   .command-label {
     padding-inline: 12px;
   }
@@ -922,9 +913,6 @@ h3 {
   }
   .product-details > h2 {
     padding: 0 0 20px;
-  }
-  .product-details.installation {
-    padding-top: 0;
   }
   .feature-row {
     grid-template-columns: 1fr;
@@ -1058,5 +1046,32 @@ h3 {
   *:after {
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+}
+
+/* Compact homepage command keeps setup in one group without a terminal header. */
+.command-compact {
+  display: flex;
+  align-items: center;
+}
+.command-compact .command-label {
+  order: 2;
+  flex: 0 0 auto;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+}
+.command-compact button { min-height: 38px; }
+.command-compact pre {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+}
+.command-compact pre code { font-size: 0.8125rem; }
+
+@media (max-width: 760px) {
+  .command-compact pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }

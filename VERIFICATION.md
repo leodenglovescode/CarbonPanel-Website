@@ -89,6 +89,8 @@ The installation entry is audited against application README commit `ab69f09e957
 
 ## Website design and language review — 2026-12-05
 
+Subsequent owner feedback requested the command near Get started while reducing overall crowding. The final introduction groups the button and a compact single-row command, with one brief installation note. The separate installation section is removed. The feature overview keeps four core categories; detailed authentication and update instructions remain in the guide. Removed the redundant full-size-image caption link; the screenshot itself still opens the full-size image. The command remains shared with the guide and works without JavaScript; Copy remains a progressive enhancement.
+
 Follow-up hierarchy review: shortened the introduction and replaced its row of project links with one Get started link. Moved the shared command and one installation-guide link below the features, bringing the dashboard immediately after the introduction. GitHub remains in the header, license in the footer, and release links on the Android download page. No installer behavior, upstream snapshot, or product capability changed.
 
 Reworked the homepage, Android page, FAQ, documentation headings, navigation styling, and footer together. Replaced stacked slogans, repeated promotional feature blocks, decorative screenshot framing, and oversized section treatments with a direct product description, shared installation command, factual feature list, and aligned screenshots. Text uses the system font; IBM Plex Mono remains self-hosted for commands. Removed the unused Manrope dependency, font stylesheet, and license copy.

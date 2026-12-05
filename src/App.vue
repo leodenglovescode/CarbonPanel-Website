@@ -44,18 +44,7 @@ const capabilities = [
     href: "/docs/files/",
     link: "File browser documentation",
   },
-  {
-    title: "Authentication",
-    text: "Optional TOTP, passkeys on trusted HTTPS hostnames, and revocable sessions. Android connects through separate HTTPS device pairings.",
-    href: "/docs/#authentication",
-    link: "Account and device setup",
-  },
-  {
-    title: "Updates",
-    text: "Install server updates from the panel and follow their progress. Failed deployments or health checks trigger automatic rollback.",
-    href: "/docs/#update-behavior",
-    link: "Update instructions",
-  },
+
 ];
 </script>
 
@@ -161,11 +150,16 @@ const capabilities = [
       <section class="hero shell">
         <h1>Linux server monitoring and management</h1>
         <p class="product-description">
-          CarbonPanel is an open-source Linux server panel with a web interface
-          and Android app. Monitor resources, manage services and Docker
-          containers, and browse files.
+          An open-source panel for Linux servers, with a web interface and
+          native Android app.
         </p>
-        <a class="button primary hero-start" href="/docs/">Get started</a>
+        <div class="hero-setup">
+          <a class="button primary hero-start" href="/docs/">Get started</a>
+          <div class="home-install">
+            <InstallCommand :command="page.installCommand!" compact />
+          </div>
+          <p class="setup-note">On Debian or Ubuntu, run the command with sudo and select <strong>1 · Install</strong>.</p>
+        </div>
         <figure class="dashboard-figure">
           <a
             href="/images/dashboard-demo-2560.webp"
@@ -187,7 +181,7 @@ const capabilities = [
           </a>
           <figcaption>
             Web dashboard with demo data and a sample background.
-            <a href="/images/dashboard-demo-2560.webp">Full-size image</a>
+
           </figcaption>
         </figure>
       </section>
@@ -212,20 +206,6 @@ const capabilities = [
             <a href="/docs/#installation-method">native installer</a> on the
             host. Docker support is for managing containers, rather than
             installing the panel in a container.
-          </p>
-        </div>
-      </section>
-      <section
-        class="product-details installation shell"
-        aria-labelledby="install-heading"
-      >
-        <h2 id="install-heading">Installation</h2>
-        <div class="home-install">
-          <InstallCommand :command="page.installCommand!" />
-          <p>
-            Run on your Debian or Ubuntu server with sudo, then select
-            <strong>1 · Install</strong>. The installer sets up dependencies and
-            the panel. <a href="/docs/">Read the installation guide</a>
           </p>
         </div>
       </section>
