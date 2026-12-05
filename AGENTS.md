@@ -33,6 +33,8 @@ Describe dependency handling from `install_os_prerequisites`, not merely the REA
 
 ## Design and writing
 
+Keep the homepage introduction focused on a short product description, one primary Get started link, and the dashboard. Keep GitHub in the header and license in the footer. The shared installer command belongs in a separate installation section after the features, with one guide link; do not restore competing project links or installation instructions above the screenshot.
+
 Use concrete headings that name the software, feature, or task. The owner requested a site-wide redesign away from generic marketing patterns on 2026-12-05. Avoid stacked two-line slogans, forced heading line breaks, repeated uppercase category labels followed by benefit slogans, and redundant calls to action. Prefer ordinary project links, compact factual feature lists, and readable documentation. Keep screenshots aligned and let the released interface explain the product. Do not add decorative browser chrome, floating mockups, or separate promotional bands without a clear purpose. Use the system text font and self-hosted monospace font for commands.
 
 ## Implementation and deployment

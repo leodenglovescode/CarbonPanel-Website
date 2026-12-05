@@ -283,7 +283,7 @@ h3 {
   display: none;
 }
 
-/* Overview: introduction, install command, actual interface. */
+/* Overview: product introduction and interface first; setup follows features. */
 .hero {
   padding-top: 48px;
 }
@@ -294,29 +294,25 @@ h3 {
   line-height: 1.75;
   color: var(--muted);
 }
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 26px;
-  margin-top: 22px;
-  font-size: 0.9375rem;
+.hero-start {
+  margin-top: 24px;
+  margin-bottom: 32px;
 }
-.project-links a:first-child {
-  color: var(--accent);
-  font-weight: 600;
+.product-details.installation {
+  padding-top: 0;
 }
-.hero-install {
-  margin: 30px 0 32px;
+.product-details.installation > h2 {
+  padding-top: 0;
 }
-.hero-install .command {
+.home-install .command {
   margin: 0 0 12px;
 }
-.hero-install > p {
+.home-install > p {
   font-size: 0.875rem;
   color: var(--muted);
   line-height: 1.7;
 }
-.hero-install .command pre code {
+.home-install .command pre code {
   font-size: 1rem;
 }
 .dashboard-image {
@@ -904,18 +900,11 @@ h3 {
     margin-top: 16px;
     font-size: 1rem;
   }
-  .project-links {
-    gap: 10px 20px;
-    font-size: 0.875rem;
-    margin-top: 18px;
+  .hero-start {
+    margin-top: 20px;
+    margin-bottom: 28px;
   }
-  .hero-install {
-    margin-top: 24px;
-  }
-  .hero-install .command pre code {
-    font-size: 0.875rem;
-  }
-  .hero-install > p {
+  .home-install .command pre code {
     font-size: 0.875rem;
   }
   .command-label {
@@ -933,6 +922,9 @@ h3 {
   }
   .product-details > h2 {
     padding: 0 0 20px;
+  }
+  .product-details.installation {
+    padding-top: 0;
   }
   .feature-row {
     grid-template-columns: 1fr;

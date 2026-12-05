@@ -161,24 +161,11 @@ const capabilities = [
       <section class="hero shell">
         <h1>Linux server monitoring and management</h1>
         <p class="product-description">
-          CarbonPanel is an open-source panel that runs on your Linux server.
-          Monitor resource use, manage services and Docker containers, and
-          browse files from a web interface or the native Android app.
+          CarbonPanel is an open-source Linux server panel with a web interface
+          and Android app. Monitor resources, manage services and Docker
+          containers, and browse files.
         </p>
-        <div class="project-links">
-          <a href="/docs/">Installation guide</a>
-          <a :href="repo">GitHub repository</a>
-          <a :href="`${repo}/blob/${release.commit}/LICENSE`">MIT license</a>
-          <a :href="release.releaseUrl">{{ release.tag }} release notes</a>
-        </div>
-        <div class="hero-install">
-          <InstallCommand :command="page.installCommand!" />
-          <p>
-            Run on your Debian or Ubuntu server with sudo, then select
-            <strong>1 · Install</strong>. The installer sets up dependencies and
-            the panel. <a href="/docs/#requirements">Requirements and setup</a>
-          </p>
-        </div>
+        <a class="button primary hero-start" href="/docs/">Get started</a>
         <figure class="dashboard-figure">
           <a
             href="/images/dashboard-demo-2560.webp"
@@ -225,6 +212,20 @@ const capabilities = [
             <a href="/docs/#installation-method">native installer</a> on the
             host. Docker support is for managing containers, rather than
             installing the panel in a container.
+          </p>
+        </div>
+      </section>
+      <section
+        class="product-details installation shell"
+        aria-labelledby="install-heading"
+      >
+        <h2 id="install-heading">Installation</h2>
+        <div class="home-install">
+          <InstallCommand :command="page.installCommand!" />
+          <p>
+            Run on your Debian or Ubuntu server with sudo, then select
+            <strong>1 · Install</strong>. The installer sets up dependencies and
+            the panel. <a href="/docs/">Read the installation guide</a>
           </p>
         </div>
       </section>

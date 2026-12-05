@@ -97,7 +97,7 @@ const context = await browser.newContext({
 const page = await context.newPage();
 await page.goto(base + "/");
 assert.equal(
-  (await page.locator(".hero-install code").textContent()).trim(),
+  (await page.locator(".home-install code").textContent()).trim(),
   installation.command,
 );
 await page.goto(base + "/faq/");
