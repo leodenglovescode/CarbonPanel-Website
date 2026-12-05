@@ -107,7 +107,9 @@ await page.keyboard.press("Enter");
 assert.equal(await page.locator(".faq-item").first().getAttribute("open"), "");
 await page.goto(base + "/docs/");
 assert.equal(await page.locator("#navigation").isVisible(), true);
-assert.ok((await page.locator("h1").textContent()).includes("Start with"));
+assert.ok(
+  (await page.locator("h1").textContent()).includes("Install CarbonPanel"),
+);
 assert.ok(
   (await page.locator(".command code").textContent()).includes(
     "curl -fsSL https://carbonpanel.org/install.sh | sudo bash",

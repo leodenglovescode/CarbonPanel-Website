@@ -83,6 +83,6 @@ Pushes to `main` automatically build and publish production through Cloudflare's
 
 Website source is MIT licensed; see [LICENSE](LICENSE). CarbonPanel branding, documentation, and application captures are from the upstream MIT-licensed project, copyright 2026 Leodeng. The archived upstream license is at `content/upstream/LICENSE`.
 
-Manrope and IBM Plex Mono are self-hosted under the SIL Open Font License; package license files are copied to `public/licenses/` and included in the static output.
+The site uses system fonts for text and self-hosted IBM Plex Mono for commands. The SIL Open Font License for IBM Plex Mono is included in `public/licenses/`.
 
 The public install command follows the official current server installer; it is separate from the release pin used to audit capability claims and Android downloads. Personal NAS compatibility investigations are not published as general documentation.

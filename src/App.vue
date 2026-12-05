@@ -21,24 +21,40 @@ const navigation = [
 ];
 const capabilities = [
   {
-    title: "See what’s happening.",
-    text: "Follow CPU, memory, GPU, disk activity, network traffic, and processes with live metrics in your browser.",
-    detail: "LIVE MONITORING",
+    title: "Resource metrics",
+    text: "CPU, memory, GPU, disk activity, network traffic, and processes.",
+    href: null,
+    link: null,
   },
   {
-    title: "Take care of the host.",
-    text: "Start, stop, and restart supported services. Manage nginx sites, inspect logs, and see which ports are listening.",
-    detail: "SERVER MANAGEMENT",
+    title: "Services and containers",
+    text: "Control supported host services and existing Docker containers. Manage nginx sites, inspect logs, and identify listening ports.",
+    href: null,
+    link: null,
   },
   {
-    title: "Look closer at your storage.",
-    text: "Inspect disks and read-only Linux software RAID, LVM, and fan status where the kernel exposes them.",
-    detail: "DISKS & NAS",
+    title: "Storage",
+    text: "Disk capacity and activity, with read-only Linux software RAID, LVM, and fan status where the kernel exposes them.",
+    href: null,
+    link: null,
   },
   {
-    title: "Keep containers in view.",
-    text: "Inspect Docker container status and resource use. Start, stop, or restart existing containers on your host.",
-    detail: "DOCKER MONITORING",
+    title: "Files",
+    text: "Browse, preview, and download files on web and Android. Access is read-only and follows the service account’s permissions.",
+    href: "/docs/files/",
+    link: "File browser documentation",
+  },
+  {
+    title: "Authentication",
+    text: "Optional TOTP, passkeys on trusted HTTPS hostnames, and revocable sessions. Android connects through separate HTTPS device pairings.",
+    href: "/docs/#authentication",
+    link: "Account and device setup",
+  },
+  {
+    title: "Updates",
+    text: "Install server updates from the panel and follow their progress. Failed deployments or health checks trigger automatic rollback.",
+    href: "/docs/#update-behavior",
+    link: "Update instructions",
   },
 ];
 </script>
@@ -143,199 +159,114 @@ const capabilities = [
   <main id="main">
     <template v-if="page.path === '/'">
       <section class="hero shell">
-        <div class="hero-topline">
-          <span class="eyebrow">SELF-HOSTED. OPEN SOURCE. LINUX.</span
-          ><a :href="release.releaseUrl" class="release-link"
-            >Latest release <span>{{ release.tag }}</span></a
-          >
-        </div>
-        <div class="hero-copy">
-          <h1>Your server.<br />In <span>clear view.</span></h1>
-          <div class="hero-description">
-            <p>Know what’s running. <br />See what needs your attention.</p>
-            <p class="muted">
-              CarbonPanel brings Linux server monitoring and management to your
-              browser, with a native Android app for when you’re away.
-            </p>
-            <div class="actions">
-              <a class="button primary" href="/docs/">Get started</a
-              ><a class="text-link" :href="repo">Explore the source</a>
-            </div>
-          </div>
+        <h1>Linux server monitoring and management</h1>
+        <p class="product-description">
+          CarbonPanel is an open-source panel that runs on your Linux server.
+          Monitor resource use, manage services and Docker containers, and
+          browse files from a web interface or the native Android app.
+        </p>
+        <div class="project-links">
+          <a href="/docs/">Installation guide</a>
+          <a :href="repo">GitHub repository</a>
+          <a :href="`${repo}/blob/${release.commit}/LICENSE`">MIT license</a>
+          <a :href="release.releaseUrl">{{ release.tag }} release notes</a>
         </div>
         <div class="hero-install">
           <InstallCommand :command="page.installCommand!" />
           <p>
-            Run on Debian or Ubuntu, then choose <strong>1 · Install</strong>.
-            The installer sets up dependencies and the panel.
-            <a href="/docs/">Installation guide</a>
+            Run on your Debian or Ubuntu server with sudo, then select
+            <strong>1 · Install</strong>. The installer sets up dependencies and
+            the panel. <a href="/docs/#requirements">Requirements and setup</a>
           </p>
         </div>
         <figure class="dashboard-figure">
-          <div class="screenshot-header">
-            <span>THE WEB PANEL</span><span>YOUR HOST, AT A GLANCE</span>
-          </div>
           <a
             href="/images/dashboard-demo-2560.webp"
             aria-label="View full-size CarbonPanel demo dashboard"
-            ><img
+          >
+            <img
               class="dashboard-image"
               src="/images/dashboard-demo-1280.webp"
               srcset="
                 /images/dashboard-demo-1280.webp 1280w,
                 /images/dashboard-demo-2560.webp 2560w
               "
-              sizes="(max-width: 1280px) 92vw, 1200px"
+              sizes="(max-width: 1200px) 94vw, 1120px"
               width="2560"
               height="1440"
-              alt="CarbonPanel released web interface with fictional metrics, placeholder quick links, and frosted panels over a space background"
+              alt="CarbonPanel web dashboard with fictional metrics and placeholder links"
               fetchpriority="high"
-          /></a>
+            />
+          </a>
           <figcaption>
-            <span
-              >Released web interface with simulated data, placeholder links,
-              and a sample space background.</span
-            ><span>WEB INTERFACE</span>
+            Web dashboard with demo data and a sample background.
+            <a href="/images/dashboard-demo-2560.webp">Full-size image</a>
           </figcaption>
         </figure>
       </section>
-      <div class="principles shell">
-        <span>Runs on your Linux host</span><span>Web + native Android</span
-        ><a :href="`${repo}/blob/${release.commit}/LICENSE`">MIT licensed</a
-        ><span>No subscription</span>
-      </div>
-      <section
-        class="capabilities shell section-space"
-        aria-labelledby="capabilities-heading"
-      >
-        <div class="section-intro">
-          <p class="eyebrow">A PRACTICAL VIEW OF YOUR MACHINE</p>
-          <h2 id="capabilities-heading">
-            Less guessing.<br />More understanding.
-          </h2>
-          <p class="muted">
-            For the Linux server you look after: your homelab, your NAS, or the
-            machine running your services.
-          </p>
-        </div>
-        <div class="capability-list">
-          <article v-for="item in capabilities" :key="item.title">
-            <p class="eyebrow">{{ item.detail }}</p>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.text }}</p>
-          </article>
-          <p class="capability-note">
-            Docker support manages containers on the host. CarbonPanel itself
-            uses the <a href="/docs/#installation-method">native installer</a>.
-          </p>
-        </div>
-      </section>
-      <section class="android-section">
-        <div class="shell android-layout">
-          <div class="android-copy">
-            <p class="eyebrow">CARBONPANEL FOR ANDROID</p>
-            <h2>
-              A little further<br />from your desk.<br /><span
-                >Still connected.</span
-              >
-            </h2>
-            <p>
-              A native companion for your servers. Check readings, switch
-              between hosts, and keep monitoring widgets on your home screen.
-            </p>
-            <p class="muted">
-              Pair over HTTPS with a QR code from your web panel. Your password
-              stays off the phone.
-            </p>
-            <a class="button primary" href="/android/">Get the Android app</a>
-            <p class="small muted">
-              Android 8.0 or newer · GitHub Releases + F-Droid
-            </p>
-          </div>
-          <figure class="phone-pair">
-            <img
-              src="/images/android-2.webp"
-              width="648"
-              height="1440"
-              alt="CarbonPanel Android server picker with multiple servers and their resource readings"
-              loading="lazy"
-            /><img
-              src="/images/android-1.webp"
-              width="648"
-              height="1440"
-              alt="CarbonPanel native Android overview showing CPU, RAM, network, and disk readings"
-              loading="lazy"
-            />
-            <figcaption>
-              Genuine app captures using fictional demo data.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="details-section shell section-space">
+      <section class="product-details shell" aria-labelledby="features-heading">
+        <h2 id="features-heading">Features</h2>
         <div>
-          <p class="eyebrow">BUILT FOR EVERYDAY ADMINISTRATION</p>
-          <h2>The details<br />are part of the job.</h2>
-        </div>
-        <div class="detail-columns">
-          <article>
-            <h3>Files, without edits.</h3>
-            <p>
-              Browse, search, preview, and download files on web and Android.
-              The file browser is read-only and follows the service account’s
-              permissions.
-            </p>
-            <a class="text-link" href="/docs/files/">Read about file access</a>
-          </article>
-          <article>
-            <h3>Your account, your devices.</h3>
-            <p>
-              Optional TOTP, revocable sessions, and passkeys on trusted HTTPS
-              hostnames. Android uses separately revocable device pairings.
-            </p>
-            <a class="text-link" href="/docs/#authentication"
-              >Understand authentication</a
+          <dl class="feature-list">
+            <div
+              v-for="item in capabilities"
+              :key="item.title"
+              class="feature-row"
             >
-          </article>
-          <article>
-            <h3>Updates with a way back.</h3>
-            <p>
-              Install server updates from the panel and follow their progress.
-              Failed deployments or health checks trigger automatic rollback.
-            </p>
-            <a class="text-link" href="/docs/#update-behavior"
-              >How updates work</a
-            >
-          </article>
-        </div>
-      </section>
-      <section class="getting-started shell">
-        <div>
-          <p class="eyebrow">ON YOUR OWN HARDWARE</p>
-          <h2>Put your server<br />in clear view.</h2>
-          <p class="muted">
-            Debian or Ubuntu · root or sudo access · dependencies handled by the
-            installer
+              <dt>{{ item.title }}</dt>
+              <dd>
+                <p>{{ item.text }}</p>
+                <a v-if="item.href" :href="item.href">{{ item.link }}</a>
+              </dd>
+            </div>
+          </dl>
+          <p class="deployment-note">
+            CarbonPanel uses the
+            <a href="/docs/#installation-method">native installer</a> on the
+            host. Docker support is for managing containers, rather than
+            installing the panel in a container.
           </p>
         </div>
-        <div>
-          <a class="button primary" href="/docs/"
-            >Get started with CarbonPanel</a
-          >
+      </section>
+      <section class="android-overview shell" aria-labelledby="android-heading">
+        <div class="android-copy">
+          <h2 id="android-heading">Android app</h2>
+          <p>
+            The native client connects to your panel over HTTPS. It supports
+            multiple saved servers and home-screen monitoring widgets. Pair it
+            by scanning a QR code in the web settings.
+          </p>
+          <a href="/android/">Downloads and pairing instructions</a>
           <p class="small muted">
-            Native install with nginx and systemd or SysV.
+            Android 8.0 or newer. Available through GitHub Releases and F-Droid.
           </p>
         </div>
+        <figure class="phone-pair">
+          <img
+            src="/images/android-2.webp"
+            width="648"
+            height="1440"
+            alt="CarbonPanel Android server picker using demo data"
+            loading="lazy"
+          />
+          <img
+            src="/images/android-1.webp"
+            width="648"
+            height="1440"
+            alt="CarbonPanel Android resource overview using demo data"
+            loading="lazy"
+          />
+          <figcaption>Android screenshots with demo data.</figcaption>
+        </figure>
       </section>
     </template>
 
     <template v-else-if="page.path === '/android/'">
       <section class="shell page-heading android-heading">
-        <p class="eyebrow">THE NATIVE COMPANION</p>
-        <h1>Your servers.<br /><span>Within reach.</span></h1>
+        <h1>CarbonPanel for Android</h1>
         <p class="lead">
-          CarbonPanel for Android connects to your own panel over HTTPS. Monitor
-          your hosts, switch servers, and bring readings to your home screen.
+          Connect to your CarbonPanel servers over HTTPS, view resource metrics,
+          and switch between saved servers.
         </p>
         <div class="actions">
           <a class="button primary" :href="release.apk.url"
@@ -355,7 +286,7 @@ const capabilities = [
         <figure
           v-for="shot in [
             { n: 2, label: 'Your servers' },
-            { n: 1, label: 'Live overview' },
+            { n: 1, label: 'Resource metrics' },
             { n: 3, label: 'Storage status' },
             { n: 5, label: 'Read-only files' },
           ]"
@@ -377,8 +308,7 @@ const capabilities = [
       </div>
       <section class="shell article-layout section-space">
         <aside class="side-note">
-          <p class="eyebrow">CONNECT YOUR PHONE</p>
-          <h2>A QR code.<br />Your own server.</h2>
+          <h2>Server setup</h2>
           <a class="text-link" href="/docs/">Install the panel first</a>
         </aside>
         <article class="prose">
@@ -455,15 +385,11 @@ const capabilities = [
 
     <template v-else-if="page.path === '/faq/'">
       <section class="shell page-heading">
-        <p class="eyebrow">FROM THE PROJECT DOCUMENTATION</p>
-        <h1>A few useful<br /><span>answers.</span></h1>
-        <p class="lead">
-          Android pairing, F-Droid updates, passkeys, and the everyday details.
-        </p>
+        <h1>Frequently asked questions</h1>
+        <p class="lead">Android pairing, F-Droid updates, and sign-in.</p>
         <p class="small muted">
-          Sourced directly from the {{ release.tag }} FAQ.
           <a :href="`${repo}/blob/${release.commit}/docs/faq.md`"
-            >Read on GitHub</a
+            >FAQ on GitHub</a
           >
         </p>
       </section>
@@ -488,7 +414,7 @@ const capabilities = [
             </p>
           </div>
           <div class="help-note">
-            <p>Something else?</p>
+            <p>Help and bug reports</p>
             <a class="text-link" href="/docs/">Read the installation guide</a
             ><a class="text-link" :href="`${repo}/issues`"
               >Search or report an issue</a
@@ -514,15 +440,15 @@ const capabilities = [
 
     <template v-else-if="page.path.startsWith('/docs/')">
       <section class="shell page-heading docs-heading">
-        <p class="eyebrow">CARBONPANEL DOCUMENTATION</p>
+        <p class="eyebrow">Documentation</p>
         <h1>
-          {{ page.path === "/docs/" ? "Start with your server." : page.title }}
+          {{ page.path === "/docs/" ? "Install CarbonPanel" : page.title }}
         </h1>
         <p class="lead">{{ page.description }}</p>
       </section>
       <div class="shell article-layout docs-layout">
         <aside class="docs-nav">
-          <p class="eyebrow">DOCUMENTATION</p>
+          <p class="eyebrow">Documentation</p>
           <a
             href="/docs/"
             :aria-current="page.path === '/docs/' ? 'page' : undefined"
@@ -534,7 +460,7 @@ const capabilities = [
           ><a href="/android/">Android &amp; pairing</a
           ><a href="/faq/">Frequently asked questions</a
           ><template v-if="page.path === '/docs/'"
-            ><p class="eyebrow on-this-page">ON THIS PAGE</p>
+            ><p class="eyebrow on-this-page">On this page</p>
             <a href="#requirements">Requirements</a
             ><a href="#install-release">Install CarbonPanel</a
             ><a href="#first-login">First login</a
@@ -545,19 +471,19 @@ const capabilities = [
         </aside>
         <article class="prose documentation">
           <template v-if="page.path === '/docs/'"
-            ><h2 id="requirements">Before you install</h2>
+            ><h2 id="requirements">Requirements</h2>
             <p>
               Use a Debian or Ubuntu server with <code>apt</code>, internet
               access, and root or sudo access. Run the command in your server’s
               terminal; the installer handles dependency setup.
             </p>
-            <h2 id="installation-method">Install on the host</h2>
+            <h2 id="installation-method">Host installation</h2>
             <p>
               Install CarbonPanel directly on the Linux host. Docker support
               manages existing containers; CarbonPanel itself uses the native
               installer.
             </p>
-            <h2 id="install-release">Install the latest version</h2>
+            <h2 id="install-release">Run the installer</h2>
             <p>
               Run the official installer, then choose
               <strong>1 · Install</strong> in its menu. It downloads the current
@@ -595,7 +521,7 @@ const capabilities = [
                 the runtime and run the installer again.
               </p>
             </details>
-            <h2 id="first-login">Open the panel</h2>
+            <h2 id="first-login">First login</h2>
             <ol>
               <li>
                 Visit <code>https://&lt;server-address&gt;:8787</code>, unless
@@ -617,7 +543,7 @@ const capabilities = [
               generates production secrets and a random initial password;
               updates preserve existing accounts.
             </p>
-            <h2 id="authentication">Choose how you sign in</h2>
+            <h2 id="authentication">Sign-in and Android pairing</h2>
             <p>
               The browser uses session cookies, with optional TOTP two-factor
               authentication and passkeys. Passkeys require a stable domain
@@ -630,7 +556,7 @@ const capabilities = [
               revocable device token. It does not ask for your server password
               on the phone.
             </p>
-            <h2 id="update-behavior">Understand updates</h2>
+            <h2 id="update-behavior">Server updates</h2>
             <p>
               Use
               <strong
@@ -659,9 +585,9 @@ const capabilities = [
 
     <template v-else
       ><section class="shell page-heading not-found">
-        <p class="eyebrow">404 · PAGE NOT FOUND</p>
-        <h1>No page here.</h1>
-        <p class="lead">Head back to the overview or open the documentation.</p>
+        <p class="eyebrow">404</p>
+        <h1>Page not found</h1>
+        <p class="lead">Check the address or use the links below.</p>
         <div class="actions">
           <a class="button primary" href="/">Go to homepage</a
           ><a class="text-link" href="/docs/">Documentation</a>
@@ -680,7 +606,7 @@ const capabilities = [
           alt=""
         /><span>Carbon<span class="brand-panel">Panel</span></span></a
       >
-      <p>Know your server.<br />Keep it in your hands.</p>
+      <p>Open-source Linux server monitoring and management.</p>
       <div class="footer-links">
         <a :href="repo">Source code</a
         ><a :href="`${repo}/blob/${release.commit}/LICENSE`">MIT license</a
@@ -688,7 +614,7 @@ const capabilities = [
       </div>
     </div>
     <div class="footer-bottom">
-      <span>Open-source Linux server monitoring &amp; management.</span
+      <span>CarbonPanel · MIT licensed.</span
       ><span><a :href="release.releaseUrl">Release notes</a></span>
     </div>
   </footer>

@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-04T08:35:50.336Z",
+  "checkedAt": "2026-12-05T05:54:57.914Z",
   "tag": "v1.8.0",
   "commit": "f54d83f129d8a1166fa70310728e0d35db68ef17",
   "apkSha256": "4ef6daa53d024636e225064e0dd4b9acdf127629499b7e1bacf9769969218495",
   "installerSha256": "2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0",
-  "fdroidVersion": "1.7.0",
+  "fdroidVersion": "1.8.0",
   "links": [
     {
       "url": "https://github.com/leodenglovescode/CarbonPanel",

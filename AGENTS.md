@@ -31,6 +31,10 @@ Public documentation should explain installation and everyday use. Do not publis
 
 Describe dependency handling from `install_os_prerequisites`, not merely the README's runtime requirements. The installer uses apt to install Python/build dependencies, attempts missing nginx/Node.js/npm, keeps an existing Node.js binary, and then enforces minimum runtime versions. Do not present Python/Node as blanket manual prerequisites, or promise that the installer upgrades an old existing runtime. Keep version-failure guidance available as troubleshooting. The homepage and guide share one installer command component; both must render and copy the same verified command.
 
+## Design and writing
+
+Use concrete headings that name the software, feature, or task. The owner requested a site-wide redesign away from generic marketing patterns on 2026-12-05. Avoid stacked two-line slogans, forced heading line breaks, repeated uppercase category labels followed by benefit slogans, and redundant calls to action. Prefer ordinary project links, compact factual feature lists, and readable documentation. Keep screenshots aligned and let the released interface explain the product. Do not add decorative browser chrome, floating mockups, or separate promotional bands without a clear purpose. Use the system text font and self-hosted monospace font for commands.
+
 ## Implementation and deployment
 
 `src/App.vue` supplies Vue-rendered pages; `scripts/prerender.mjs` emits complete HTML. Only small progressive enhancements in `src/main.ts` ship as client JavaScript. Navigation, documents, FAQ disclosures, and downloads must work without JavaScript. Fonts are self-hosted. No analytics or third-party runtime resources.
