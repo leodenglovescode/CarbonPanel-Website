@@ -1,10 +1,13 @@
 {
-  "checkedAt": "2026-12-04T08:34:30.160531Z",
-  "readmeEndpoint": "https://carbonpanel.org/install.sh",
-  "sha256": "2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0",
-  "matchesPinnedInstaller": true,
+  "checkedAt": "2026-12-07T11:21:32.289540+00:00",
+  "readmeEndpoint": "https://downloads.carbonpanel.org/install.sh",
+  "sha256": "ebebe1bdaa963aebcdf477060a275853ca55faaf907c30ca6547fc63f4be76d3",
+  "matchesPinnedInstaller": false,
   "bashSyntaxCheck": "passed (bash -n), installer not executed",
-  "installCommand": "curl -fsSL https://carbonpanel.org/install.sh | sudo bash",
-  "sourceCommit": "ab69f09e957183e6da909c6cec6a3b5e13d208f3",
-  "behavior": "Installer menu; Install fetches the repository default branch, without a release pin."
+  "installCommand": "script=\"$(curl -fsSL --connect-timeout 5 --max-time 20 https://downloads.carbonpanel.org/install.sh)\" || script=\"$(curl -fsSL https://carbonpanel.org/install.sh)\"; [ -n \"$script\" ] && printf '%s\\n' \"$script\" | sudo bash",
+  "sourceCommit": "ac33964cd513616c7da27eef490b06e0ebd35500",
+  "behavior": "README bootstrap tries the R2 installer first, then the GitHub-backed endpoint. Installer menu tracks the configured server branch; official master source uses the server mirror with GitHub fallback, without an Android release pin.",
+  "fallbackEndpoint": "https://carbonpanel.org/install.sh",
+  "readmeCommand": "carbonpanel_installer=\"$(curl -fsSL --connect-timeout 5 --max-time 20 https://downloads.carbonpanel.org/install.sh)\" ||\n  carbonpanel_installer=\"$(curl -fsSL https://carbonpanel.org/install.sh)\"\n[ -n \"$carbonpanel_installer\" ] && printf '%s\\n' \"$carbonpanel_installer\" | sudo bash",
+  "presentation": "Owner-requested single line; README statements joined with a semicolon and variable renamed to script. Same timeouts, fallback, nonempty check, and buffered execution."
 }

@@ -217,9 +217,9 @@ const capabilities = [
             multiple saved servers and home-screen monitoring widgets. Pair it
             by scanning a QR code in the web settings.
           </p>
-          <a href="/android/">Downloads and pairing instructions</a>
+          <a :href="release.downloads.android.url">Download Android app</a>
           <p class="small muted">
-            Android 8.0 or newer. Available through GitHub Releases and F-Droid.
+            Android 8.0 or newer. <a href="/android/">Pairing and other downloads</a>.
           </p>
         </div>
         <figure class="phone-pair">
@@ -250,14 +250,17 @@ const capabilities = [
           and switch between saved servers.
         </p>
         <div class="actions">
-          <a class="button primary" :href="release.apk.url"
-            >Download APK · {{ release.tag }}</a
+          <a class="button primary" :href="release.downloads.android.url"
+            >Download APK</a
+          ><a class="button secondary" :href="release.downloads.android.githubUrl"
+            >GitHub Releases</a
           ><a class="button secondary" :href="release.fdroid.url"
             >Get it on F-Droid</a
           >
         </div>
         <p class="small muted">
           Android 8.0 or newer. Requires a running CarbonPanel server.
+          F-Droid publishes on its own schedule.
         </p>
       </section>
       <section
@@ -346,18 +349,16 @@ const capabilities = [
           </p>
           <h2 id="downloads">Official downloads</h2>
           <p>
-            Download <a :href="release.releaseUrl">{{ release.tag }}</a> from
-            GitHub, or use F-Droid. F-Droid publishes updates on its own
-            schedule; check its listing for the available version.
+            The <a :href="release.downloads.android.url">official Android mirror</a>
+            provides the latest Android release, its source, and SHA-256 checksums.
+            <a :href="release.downloads.android.githubUrl">GitHub Releases</a>
+            and <a :href="release.fdroid.url">F-Droid</a> are also available.
+            F-Droid publishes on its own schedule; check its listing for the available version.
           </p>
-          <div class="download-verification">
-            <p class="eyebrow">{{ release.apk.name }} · SHA-256</p>
-            <code>{{ release.apk.sha256 }}</code>
-          </div>
           <p>
             Keep the same signing identity when updating. Android may refuse an
             update signed with another key. Review the
-            <a :href="release.releaseUrl">official release notes</a> before
+            <a :href="release.downloads.android.githubUrl">official release notes</a> before
             switching download channels.
           </p>
         </article>
@@ -468,12 +469,15 @@ const capabilities = [
             <p>
               Run the official installer, then choose
               <strong>1 · Install</strong> in its menu. It downloads the current
-              server version.
+              server version. The command tries the R2 mirror first and uses
+              the GitHub-backed endpoint if the download fails.
             </p>
             <InstallCommand :command="page.installCommand!" />
             <p>
               If you are already root, omit <code>sudo</code>. The installer
               also provides the <code>carbonpanelctl</code> control command.
+              <a :href="release.downloads.server.url">Server installer and source</a>
+              follow the latest server revision, independently of Android releases.
             </p>
             <h3>What the installer does</h3>
             <p>

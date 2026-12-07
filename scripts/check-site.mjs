@@ -18,21 +18,16 @@ for (const retired of ["/sources/", "/docs/storage/"]) {
   );
   assert.ok(redirects.includes(`${retired} /docs/ 301`));
 }
-assert.ok(
-  html
-    .get("/docs/")
-    .includes(
-      "curl -fsSL https://carbonpanel.org/install.sh | sudo bash",
-    ),
-);
-assert.ok(
-  html
-    .get("/")
-    .includes(
-      "curl -fsSL https://carbonpanel.org/install.sh | sudo bash",
-    ),
-  "Homepage must expose the installer without JavaScript",
-);
+const { installation, downloads } = JSON.parse(await readFile("upstream.lock.json", "utf8"));
+const unescape = (s) => s.replace(/&quot;/g, '\"').replace(/&#39;/g, "'")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+for (const path of ["/", "/docs/"]) {
+  const command = html.get(path).match(/<pre><code>([\s\S]*?)<\/code><\/pre>/)?.[1];
+  assert.equal(unescape(command ?? "").trim(), installation.command,
+    `${path}: complete official install command must render without JavaScript`);
+}
+assert.ok(html.get("/android/").includes(`href="${downloads.android.url}"`));
+assert.ok(html.get("/docs/").includes(`href="${downloads.server.url}"`));
 assert.ok(
   !html.get("/docs/").includes("--ref"),
   "Primary installation must not pin an old release",

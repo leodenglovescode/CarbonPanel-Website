@@ -1068,10 +1068,3 @@ h3 {
   padding: 14px;
 }
 .command-compact pre code { font-size: 0.8125rem; }
-
-@media (max-width: 760px) {
-  .command-compact pre code {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-}

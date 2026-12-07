@@ -96,6 +96,8 @@ const context = await browser.newContext({
 });
 const page = await context.newPage();
 await page.goto(base + "/");
+assert.equal(await page.getByRole("link", { name: "Get started", exact: true }).getAttribute("href"), "/docs/");
+assert.equal(await page.getByRole("link", { name: "Download Android app", exact: true }).getAttribute("href"), "https://downloads.carbonpanel.org/index.html");
 assert.equal(
   (await page.locator(".home-install code").textContent()).trim(),
   installation.command,
@@ -111,13 +113,20 @@ assert.ok(
   (await page.locator("h1").textContent()).includes("Install CarbonPanel"),
 );
 assert.ok(
-  (await page.locator(".command code").textContent()).includes(
-    "curl -fsSL https://carbonpanel.org/install.sh | sudo bash",
-  ),
+  (await page.locator(".command code").textContent()).trim() === installation.command,
+);
+assert.equal(
+  await page.getByRole("link", { name: "Server installer and source" }).getAttribute("href"),
+  "https://downloads.carbonpanel.org/panel/index.html",
 );
 await page.goto(base + "/android/");
-assert.ok(
-  await page.getByRole("link", { name: "Download APK" }).getAttribute("href"),
+assert.equal(
+  await page.getByRole("link", { name: "Download APK", exact: true }).getAttribute("href"),
+  "https://downloads.carbonpanel.org/index.html",
+);
+assert.equal(
+  await page.getByRole("link", { name: "GitHub Releases", exact: true }).first().getAttribute("href"),
+  "https://github.com/leodenglovescode/CarbonPanel/releases/latest",
 );
 await context.close();
 const clipboardContext = await browser.newContext({

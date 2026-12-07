@@ -1,9 +1,21 @@
 {
-  "checkedAt": "2026-12-05T07:17:23.768Z",
+  "checkedAt": "2026-12-07T11:26:03.322Z",
   "tag": "v1.8.0",
   "commit": "f54d83f129d8a1166fa70310728e0d35db68ef17",
   "apkSha256": "4ef6daa53d024636e225064e0dd4b9acdf127629499b7e1bacf9769969218495",
-  "installerSha256": "2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0",
+  "installerSha256": "ebebe1bdaa963aebcdf477060a275853ca55faaf907c30ca6547fc63f4be76d3",
+  "contentPinInstallerSha256": "2d5671030606268fb4064bf0842468619605d2a788e4a551532e09b0433bc2a0",
+  "androidMirror": {
+    "url": "https://downloads.carbonpanel.org/index.html",
+    "tag": "v1.9.4",
+    "commit": "e053d297cd07cabfbd0faf698f7f2caf9731629e",
+    "apkSha256": "a9f35d9c7206d860e577198a1e2466ac597e2b9562e8aed667cc7ff618de4cee"
+  },
+  "serverMirror": {
+    "url": "https://downloads.carbonpanel.org/panel/index.html",
+    "commit": "ac33964cd513616c7da27eef490b06e0ebd35500",
+    "sourceSha256": "3e4118e4dac0822f0eecc52866495314277e45846198a9a8783df25f605741bd"
+  },
   "fdroidVersion": "1.8.0",
   "links": [
     {
@@ -23,11 +35,19 @@
       "status": 200
     },
     {
-      "url": "https://github.com/leodenglovescode/CarbonPanel/releases/download/v1.8.0/carbonpanel-v1.8.0.apk",
+      "url": "https://downloads.carbonpanel.org/index.html",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/leodenglovescode/CarbonPanel/releases/latest",
       "status": 200
     },
     {
       "url": "https://f-droid.org/packages/dev.carbonpanel/",
+      "status": 200
+    },
+    {
+      "url": "https://downloads.carbonpanel.org/panel/index.html",
       "status": 200
     },
     {

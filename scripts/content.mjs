@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import MarkdownIt from "markdown-it";
+import { oneLineInstallCommand } from "./installer-command.mjs";
 export const lock = JSON.parse(await readFile("upstream.lock.json", "utf8"));
 export const repository = lock.repository;
 
@@ -46,14 +47,17 @@ function section(name) {
   return readme.slice(start + 1, end < 0 ? undefined : end);
 }
 // The install command follows the separately audited current server README.
-// Capability documentation and Android downloads remain pinned to the release.
+// Capability documentation remains release-pinned; download pages track their own latest artifacts.
 const installerVerification = JSON.parse(
   await readFile("content/installer-verification.json", "utf8"),
 );
 export const installCommand = lock.installation.command;
 if (
+  installCommand !== oneLineInstallCommand(lock.installation.readmeCommand) ||
+  installerVerification.readmeCommand !== lock.installation.readmeCommand ||
   installerVerification.installCommand !== installCommand ||
   installerVerification.readmeEndpoint !== lock.installation.url ||
+  installerVerification.fallbackEndpoint !== lock.installation.fallbackUrl ||
   installerVerification.sourceCommit !== lock.installation.verifiedCommit ||
   installerVerification.sha256 !== lock.installation.installerSha256
 )
