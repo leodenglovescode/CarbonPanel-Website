@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 
-// Preserve the audited README bootstrap while presenting one copyable line.
+// The owner requested a simple installer command, with fallback documented separately.
 export function oneLineInstallCommand(source) {
-  const lines = source.trim().split("\n").map((line) => line.trim());
-  assert.equal(lines.length, 3, "README bootstrap changed: review its single-line presentation");
-  assert.ok(lines[0].endsWith("||") && lines[2].startsWith('[ -n "$carbonpanel_installer" ]'));
-  return `${lines[0]} ${lines[1]}; ${lines[2]}`.replaceAll("carbonpanel_installer", "script");
+  const url = "https://downloads.carbonpanel.org/install.sh";
+  assert.ok(source.includes(url), "Verify the R2 installer endpoint in the current README");
+  return `curl -fsSL ${url} | sudo bash`;
 }

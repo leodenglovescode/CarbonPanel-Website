@@ -48,13 +48,13 @@
     "docs/NAS.md"
   ],
   "installation": {
-    "command": "script=\"$(curl -fsSL --connect-timeout 5 --max-time 20 https://downloads.carbonpanel.org/install.sh)\" || script=\"$(curl -fsSL https://carbonpanel.org/install.sh)\"; [ -n \"$script\" ] && printf '%s\\n' \"$script\" | sudo bash",
+    "command": "curl -fsSL https://downloads.carbonpanel.org/install.sh | sudo bash",
     "url": "https://downloads.carbonpanel.org/install.sh",
     "sourceBranch": "master",
     "verifiedCommit": "ac33964cd513616c7da27eef490b06e0ebd35500",
     "installerSha256": "ebebe1bdaa963aebcdf477060a275853ca55faaf907c30ca6547fc63f4be76d3",
     "verifiedAt": "2026-12-07",
-    "behavior": "README bootstrap tries the R2 installer first, then the GitHub-backed endpoint. Installer menu tracks the configured server branch; official master source uses the server mirror with GitHub fallback, without an Android release pin.",
+    "behavior": "Owner-requested simple R2 installer command. Bootstrap fallback is documented separately; the installer itself uses the server mirror with GitHub source fallback for official master, without an Android release pin.",
     "dependencyHandling": {
       "aptInstalls": [
         "python3",

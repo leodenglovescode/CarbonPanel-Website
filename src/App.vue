@@ -469,8 +469,8 @@ const capabilities = [
             <p>
               Run the official installer, then choose
               <strong>1 · Install</strong> in its menu. It downloads the current
-              server version. The command tries the R2 mirror first and uses
-              the GitHub-backed endpoint if the download fails.
+              server version. The command downloads the installer from the
+              official R2 mirror.
             </p>
             <InstallCommand :command="page.installCommand!" />
             <p>
@@ -488,7 +488,12 @@ const capabilities = [
               service.
             </p>
             <details class="install-help">
-              <summary>If curl is missing or a dependency check fails</summary>
+              <summary>If the download or a dependency check fails</summary>
+              <p>
+                If the download fails, use this command to try R2 with timeouts
+                and automatically fall back to the GitHub-backed endpoint:
+              </p>
+              <pre><code>{{ release.installation.readmeCommand }}</code></pre>
               <p>
                 The download command needs <code>curl</code> before the
                 installer can start. If your shell reports “curl: command not
